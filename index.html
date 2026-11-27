@@ -129,14 +129,38 @@
   }
   .card.wide .frame { aspect-ratio: 21 / 9; }
   .card.tall .frame { aspect-ratio: 3 / 4; }
+  .card.c-5 .frame { aspect-ratio: 80 / 63; } /* mesma altura do c-7 16:9 ao lado */
 
-  .frame video {
+  .frame video, .frame img.cover {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
     background: #0a0a0a;
+    transition: transform 0.6s ease, opacity 0.3s ease;
   }
+  .card-link { display: block; text-decoration: none; color: inherit; }
+  .card-link:hover img.cover { transform: scale(1.02); }
+  .play {
+    position: absolute; right: 14px; bottom: 12px;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    background: rgba(0,0,0,0.6); padding: 6px 10px; opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .card-link:hover .play, .card-link:focus-visible .play { opacity: 1; }
+  @media (hover: none) { .play { opacity: 1; } }
+
+  /* ── MAIS TRABALHOS ── */
+  #mais { padding: 56px 24px 24px; border-top: 0.5px solid var(--line); }
+  .mais-lista { list-style: none; max-width: 980px; }
+  .mais-lista a {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: baseline;
+    padding: 16px 2px; border-bottom: 0.5px solid var(--line); text-decoration: none;
+  }
+  .mais-lista a:hover .m-title { color: var(--white); }
+  .m-title { font-size: 15px; color: #ddd; font-weight: 400; transition: color 0.2s; }
+  .m-role { font-size: 11px; color: var(--gray-1); letter-spacing: 0.04em; }
+  .m-go { font-size: 11px; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
 
   .caption {
     display: flex;
@@ -349,9 +373,12 @@
     .logo { font-size: 12px; }
 
     .card, .card.c-7, .card.c-5, .card.c-4 { grid-column: 1 / -1; }
-    .card.wide .frame, .card.tall .frame { aspect-ratio: 16 / 9; }
+    .card.wide .frame, .card.tall .frame, .card.c-5 .frame { aspect-ratio: 16 / 9; }
 
     #cor { padding: 56px 16px 64px; }
+    #mais { padding: 48px 16px 16px; }
+    .mais-lista a { grid-template-columns: 1fr auto; }
+    .m-role { display: none; }
     footer { padding: 48px 16px 24px; }
     .compare-tag { font-size: 9px; padding: 5px 8px; }
     .compare-handle { width: 34px; height: 34px; }
@@ -380,173 +407,71 @@
 
   <!--
     GRADE DE TRABALHOS
-    Cada .card tem um <video> com poster (capa) e uma fonte de vídeo (clipe curto, mudo).
-    [SUBSTITUIR] em cada poster/src pelo material real, e no texto da legenda pelo título e função reais.
-    preload="none": nada é baixado até o hover (desktop) ou entrada na viewport (mobile).
+    Cada .card mostra a capa (img.cover). Quando o loop existir, troque o <img> por:
+      <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+        poster="assets/covers/NOME.jpg"><source src="assets/videos/NOME.mp4" type="video/mp4" /></video>
+    O <a class="card-link"> leva ao vídeo completo (Vimeo/YouTube).
   -->
   <div id="trabalhos">
 
-    <div class="card wide" id="top">
-      <div class="frame">
-        <!-- [SUBSTITUIR] poster: capa do trabalho 1 -->
-        <!-- [SUBSTITUIR] src: clipe curto mudo do trabalho 1 -->
-        <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-          poster="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1600&q=70">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="caption">
-        <!-- [SUBSTITUIR] título real do trabalho -->
-        <span class="caption-title">Santo André na Lupa</span>
-        <span class="caption-role">Direção · Montagem</span>
-      </div>
-    </div>
+    <article class="card wide" id="top">
+      <a class="card-link" href="https://vimeo.com/1181257436/0696cd3a59" target="_blank" rel="noopener">
+        <div class="frame">
+          <img class="cover" src="assets/covers/nervo-errante.jpg" alt="Nervo Errante — frame do curta" />
+          <span class="play" aria-hidden="true">Assistir trailer ↗</span>
+        </div>
+        <div class="caption">
+          <span class="caption-title">Nervo Errante</span>
+          <!-- [CONFIRMAR] função da Manga Mecânica -->
+          <span class="caption-role">Curta-metragem</span>
+        </div>
+      </a>
+    </article>
 
-    <div class="card c-7">
+    <article class="card c-7">
+      <!-- [PENDENTE] link do videoclipe no Vimeo/YouTube -->
       <div class="frame">
-        <!-- [SUBSTITUIR] poster: capa do trabalho 2 -->
-        <!-- [SUBSTITUIR] src: clipe curto mudo do trabalho 2 -->
-        <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-          poster="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1400&q=70">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4" type="video/mp4" />
-        </video>
+        <img class="cover" src="assets/covers/monalisa.jpg" alt="Monalisa — frame do videoclipe" loading="lazy" />
       </div>
       <div class="caption">
-        <!-- [SUBSTITUIR] título real do trabalho -->
-        <span class="caption-title">Territórios Sonoros</span>
-        <span class="caption-role">Cor · Montagem</span>
-      </div>
-    </div>
-
-    <div class="card c-5">
-      <div class="frame">
-        <!-- [SUBSTITUIR] poster: capa do trabalho 3 -->
-        <!-- [SUBSTITUIR] src: clipe curto mudo do trabalho 3 -->
-        <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-          poster="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1200&q=70">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/garden.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="caption">
-        <!-- [SUBSTITUIR] título real do trabalho -->
-        <span class="caption-title">Nervo Errante</span>
-        <span class="caption-role">Direção · Cor</span>
-      </div>
-    </div>
-
-    <div class="card c-4 tall">
-      <div class="frame">
-        <!-- [SUBSTITUIR] poster: capa do trabalho 4 -->
-        <!-- [SUBSTITUIR] src: clipe curto mudo do trabalho 4 -->
-        <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-          poster="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=900&q=70">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/mountain.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="caption">
-        <!-- [SUBSTITUIR] título real do trabalho -->
         <span class="caption-title">Monalisa</span>
-        <span class="caption-role">Montagem · Finalização</span>
+        <span class="caption-role">Videoclipe</span>
       </div>
-    </div>
+    </article>
 
-    <div class="card c-4 tall">
+    <article class="card c-5">
+      <!-- [PENDENTE] link das animações -->
       <div class="frame">
-        <!-- [SUBSTITUIR] poster: capa do trabalho 5 -->
-        <!-- [SUBSTITUIR] src: clipe curto mudo do trabalho 5 -->
-        <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-          poster="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&q=70">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/night.mp4" type="video/mp4" />
-        </video>
+        <img class="cover" src="assets/covers/big-food.jpg" alt="Big Food — colagem animada" loading="lazy" />
       </div>
       <div class="caption">
-        <!-- [SUBSTITUIR] título real do trabalho -->
-        <span class="caption-title">Sangue e Suor</span>
-        <span class="caption-role">Cor · Finalização</span>
+        <span class="caption-title">Big Food</span>
+        <span class="caption-role">Animação para documentário</span>
       </div>
-    </div>
-
-    <div class="card c-4 tall">
-      <div class="frame">
-        <!-- [SUBSTITUIR] poster: capa do trabalho 6 -->
-        <!-- [SUBSTITUIR] src: clipe curto mudo do trabalho 6 -->
-        <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-          poster="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900&q=70">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/painting.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="caption">
-        <!-- [SUBSTITUIR] título real do trabalho -->
-        <span class="caption-title">Torre Ipê — Entrega de Chaves</span>
-        <span class="caption-role">Documentação de obra</span>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="frame">
-        <!-- [SUBSTITUIR] poster: capa do trabalho 7 -->
-        <!-- [SUBSTITUIR] src: clipe curto mudo do trabalho 7 -->
-        <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-          poster="https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=1600&q=70">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/panda.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="caption">
-        <!-- [SUBSTITUIR] título real do trabalho -->
-        <span class="caption-title">Rastro</span>
-        <span class="caption-role">Direção · Montagem</span>
-      </div>
-    </div>
-
-    <div class="card c-5">
-      <div class="frame">
-        <!-- [SUBSTITUIR] poster: capa do trabalho 8 -->
-        <!-- [SUBSTITUIR] src: clipe curto mudo do trabalho 8 -->
-        <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-          poster="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1200&q=70">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/volcano.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="caption">
-        <!-- [SUBSTITUIR] título real do trabalho -->
-        <span class="caption-title">Coletivo Aurora</span>
-        <span class="caption-role">Cor · Montagem</span>
-      </div>
-    </div>
-
-    <div class="card c-7">
-      <div class="frame">
-        <!-- [SUBSTITUIR] poster: capa do trabalho 9 -->
-        <!-- [SUBSTITUIR] src: clipe curto mudo do trabalho 9 -->
-        <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-          poster="https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?w=1400&q=70">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="caption">
-        <!-- [SUBSTITUIR] título real do trabalho -->
-        <span class="caption-title">Fragmentos</span>
-        <span class="caption-role">Montagem</span>
-      </div>
-    </div>
-
-    <div class="card wide">
-      <div class="frame">
-        <!-- [SUBSTITUIR] poster: capa do trabalho 10 -->
-        <!-- [SUBSTITUIR] src: clipe curto mudo do trabalho 10 -->
-        <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-          poster="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1600&q=70">
-          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4" type="video/mp4" />
-        </video>
-      </div>
-      <div class="caption">
-        <!-- [SUBSTITUIR] título real do trabalho -->
-        <span class="caption-title">Workshop de Cor — Turma 03</span>
-        <span class="caption-role">Workshop</span>
-      </div>
-    </div>
+    </article>
 
   </div>
+
+  <!-- MAIS TRABALHOS: entram aqui até ganharem capa e loop -->
+  <section id="mais" aria-labelledby="mais-heading">
+    <h2 id="mais-heading" class="section-label">Mais trabalhos</h2>
+    <ul class="mais-lista">
+      <li>
+        <a href="https://vimeo.com/mangamecanicafilmes/sangueesuortrailer" target="_blank" rel="noopener">
+          <span class="m-title">Sangue e Suor</span>
+          <span class="m-role">Curta documental</span>
+          <span class="m-go">Trailer ↗</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://youtube.com/playlist?list=PLk73B9e63GO7CCeC8NIuomNi05BAygyrC" target="_blank" rel="noopener">
+          <span class="m-title">Santo André na Lupa</span>
+          <span class="m-role">Série documental</span>
+          <span class="m-go">Série ↗</span>
+        </a>
+      </li>
+    </ul>
+  </section>
 
   <!-- SEÇÃO COR: comparador antes / depois -->
   <section id="cor" aria-labelledby="cor-heading">
@@ -557,16 +482,15 @@
         <span class="compare-tag before" aria-hidden="true">Sem tratamento</span>
         <span class="compare-tag after" aria-hidden="true">Com tratamento</span>
 
-        <!-- [SUBSTITUIR] compare-before: frame bruto, direto da câmera, sem cor -->
+        <!-- antes: frame flat, sem cor -->
         <img class="compare-img compare-before" data-role="before"
-          src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1600&q=75"
-          alt="Frame sem tratamento de cor" />
+          src="assets/cor/monalisa-antes.jpg"
+          alt="Frame do clipe Monalisa sem tratamento de cor" />
 
-        <!-- [SUBSTITUIR] compare-after: o mesmo frame após o tratamento de cor -->
+        <!-- depois: o mesmo frame com a cor final -->
         <img class="compare-img compare-after" data-role="after"
-          src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1600&q=75"
-          alt="Mesmo frame com tratamento de cor aplicado"
-          style="filter: contrast(1.18) saturate(1.35) sepia(0.08) hue-rotate(-6deg) brightness(0.94);" />
+          src="assets/cor/monalisa-depois.jpg"
+          alt="Mesmo frame do clipe Monalisa com tratamento de cor" />
 
         <div class="compare-divider" data-divider aria-hidden="true"></div>
         <div class="compare-handle" data-handle aria-hidden="true">⇄</div>
@@ -579,7 +503,7 @@
           data-compare-range
         />
       </div>
-      <p class="compare-hint">Arraste ou use as setas do teclado para comparar.</p>
+      <p class="compare-hint">Monalisa, videoclipe. Arraste ou use as setas do teclado para comparar.</p>
     </div>
   </section>
 
@@ -655,7 +579,7 @@
       var handle = wrap.querySelector('[data-handle]');
 
       var update = function (val) {
-        after.style.clipPath = 'inset(0 ' + (100 - val) + '% 0 0)';
+        after.style.clipPath = 'inset(0 0 0 ' + val + '%)';
         divider.style.left = val + '%';
         handle.style.left = val + '%';
       };
