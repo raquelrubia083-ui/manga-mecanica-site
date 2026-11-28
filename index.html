@@ -60,6 +60,7 @@ nav a:hover{color:var(--ink)}
 .work h3{font-weight:400;font-size:clamp(17px,1.8vw,22px)}
 .work .tags{font-size:13px;color:#cfcac2;text-align:right}
 .work.noimg{display:grid;place-items:center}
+.film .work.noimg{aspect-ratio:21/5}
 .work.noimg .big-t{font-size:clamp(28px,4vw,56px);font-weight:500;color:#2c2a27;letter-spacing:-.01em;text-transform:uppercase}
 .work[hidden],.film[hidden]{display:none}
 .films{display:flex;flex-direction:column;gap:calc(var(--gap) * 6)}
@@ -112,6 +113,7 @@ nav a:hover{color:var(--ink)}
   nav{gap:18px}
   .grid{grid-template-columns:minmax(0,1fr)}
   .film .work{aspect-ratio:16/10}
+  .film .work.noimg{aspect-ratio:16/6}
   .strip{flex-wrap:wrap}
   .strip button{flex:1 1 calc(50% - var(--gap))}
   .work.big{aspect-ratio:16/9}
@@ -197,19 +199,20 @@ nav a:hover{color:var(--ink)}
   const ROLES = ['Direção', 'Direção de arte', 'Montagem', 'Cor', 'Motion', 'Coordenação de pós'];
   const F = 'assets/frames/';
   const WORKS = [
-    { t: 'Nervo Errante', type: 'Curta', roles: ['Direção'], big: true,
-      cover: 'nervo-3', frames: ['nervo-1', 'nervo-2', 'nervo-5', 'nervo-louros'], link: 'https://vimeo.com/1181257436/0696cd3a59' },
-    { t: 'Futebois', type: 'Filme · direção Bruno Badain', roles: ['Direção', 'Direção de arte'],
-      cover: 'futebois-1', loop: 'futebois-loop', frames: ['futebois-2', 'futebois-3', 'futebois-4', 'futebois-5'] },
-    { t: 'Monalisa', type: 'Videoclipe', roles: ['Cor'], big: true, pos: '50% 72%',
-      cover: 'monalisa-1', frames: ['monalisa-2', 'monalisa-3', 'monalisa-5', 'monalisa-4', 'monalisa-6'] },
-    { t: 'Palavra Expressa', type: 'Série', roles: ['Montagem', 'Cor', 'Motion', 'Coordenação de pós'], big: true,
-      cover: 'pe-1', frames: ['pe-2', 'pe-3', 'pe-4', 'pe-5'] },
-    { t: 'Capital do Basquete', type: 'Filme', roles: ['Direção de arte', 'Motion', 'Coordenação de pós'], extra: 'Imagens com IA' },
     { t: 'Splitter', type: 'Série · NBA', roles: ['Cor', 'Direção de arte', 'Motion'],
       cover: 'splitter-1', frames: ['splitter-2', 'splitter-3', 'splitter-4'] },
+    { t: 'Monalisa', type: 'Videoclipe', roles: ['Cor'], pos: '50% 72%',
+      cover: 'monalisa-1', frames: ['monalisa-2', 'monalisa-3', 'monalisa-5', 'monalisa-4', 'monalisa-6'] },
     { t: 'Bike SP', type: 'Série · vinheta de abertura', roles: ['Direção de arte', 'Montagem'],
       cover: 'bike-1', loop: 'bike-loop', frames: ['bike-2', 'bike-3', 'bike-4', 'bike-5'] },
+    { t: 'Palavra Expressa', type: 'Série', roles: ['Montagem', 'Cor', 'Motion', 'Coordenação de pós'],
+      cover: 'pe-1', frames: ['pe-2', 'pe-3', 'pe-4', 'pe-5'] },
+    { t: 'Capital do Basquete', type: 'Filme', roles: ['Direção de arte', 'Motion', 'Coordenação de pós'], extra: 'Imagens com IA' },
+    { t: 'Futebois', type: 'Filme · direção Bruno Badain', roles: ['Direção', 'Direção de arte'],
+      cover: 'futebois-1', loop: 'futebois-loop', frames: ['futebois-2', 'futebois-3', 'futebois-4', 'futebois-5'] },
+    { t: 'Sangue e Suor', type: 'Curta documental', roles: [], link: 'https://vimeo.com/mangamecanicafilmes/sangueesuortrailer' },
+    { t: 'Nervo Errante', type: 'Curta', roles: ['Direção'],
+      cover: 'nervo-3', frames: ['nervo-1', 'nervo-2', 'nervo-5', 'nervo-louros'], link: 'https://vimeo.com/1181257436/0696cd3a59' },
     { t: 'Big Food', type: 'Documentário', roles: ['Motion', 'Direção de arte'],
       cover: 'bigfood-1', frames: ['bigfood-2', 'bigfood-3', 'bigfood-4'] },
     { t: 'Habitar', type: 'Filme', roles: ['Coordenação de pós', 'Motion'] },
@@ -235,13 +238,13 @@ nav a:hover{color:var(--ink)}
       b.append(mk('span', 'big-t', w.t));
     }
     const t = mk('div', 't');
-    t.append(mk('h3', '', w.t), mk('span', 'tags', w.type + '  ·  ' + w.roles.concat(w.extra || []).join(', ')));
+    t.append(mk('h3', '', w.t), mk('span', 'tags', [w.type].concat(w.roles.concat(w.extra || []).length ? [w.roles.concat(w.extra || []).join(', ')] : []).join('  ·  ')));
     b.append(t);
     b.addEventListener('click', () => openWork(w, b, 0));
     return b;
   };
   WORKS.forEach(w => {
-    if (w.cover) {
+    if (true) {
       const sec = mk('section', 'film'); sec.dataset.roles = w.roles.join('|'); sec.setAttribute('aria-label', w.t);
       sec.append(card(w));
       if (w.frames && w.frames.length) {
@@ -254,8 +257,6 @@ nav a:hover{color:var(--ink)}
         sec.append(st);
       }
       films.append(sec);
-    } else {
-      const c = card(w); c.dataset.roles = w.roles.join('|'); grid.append(c);
     }
   });
 
