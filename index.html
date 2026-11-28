@@ -66,7 +66,7 @@ nav a:hover{color:var(--ink)}
 .films{display:flex;flex-direction:column;gap:calc(var(--gap) * 6)}
 .film .work{aspect-ratio:21/9}
 .strip{display:flex;gap:var(--gap);margin-top:var(--gap)}
-.strip button{flex:1 1 0;aspect-ratio:16/9;overflow:hidden;background:#141414}
+.strip button{flex:0 0 calc((100% - 3 * var(--gap)) / 4);aspect-ratio:16/9;overflow:hidden;background:#141414}
 .strip img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s,transform .6s}
 .strip button:hover img{opacity:.8;transform:scale(1.03)}
 .grid{margin-top:calc(var(--gap) * 6)}
@@ -115,7 +115,7 @@ nav a:hover{color:var(--ink)}
   .film .work{aspect-ratio:16/10}
   .film .work.noimg{aspect-ratio:16/6}
   .strip{flex-wrap:wrap}
-  .strip button{flex:1 1 calc(50% - var(--gap))}
+  .strip button{flex:0 0 calc((100% - var(--gap)) / 2)}
   .work.big{aspect-ratio:16/9}
   .work .t{flex-direction:column;gap:2px;left:12px;bottom:10px}
   .work .tags{text-align:left}
@@ -198,23 +198,25 @@ nav a:hover{color:var(--ink)}
   /* trabalhos */
   const ROLES = ['Direção', 'Direção de arte', 'Montagem', 'Cor', 'Motion', 'Coordenação de pós'];
   const F = 'assets/frames/';
+  // Padrão: cada trabalho = 1 vídeo em loop (capa) + 4 frames.
+  // Loops marcados "frames" são provisórios (feitos com os stills); troque pelo trecho real quando chegar.
   const WORKS = [
     { t: 'Splitter', type: 'Série · NBA', roles: ['Cor', 'Direção de arte', 'Motion'],
-      cover: 'splitter-1', frames: ['splitter-2', 'splitter-3', 'splitter-4'] },
-    { t: 'Monalisa', type: 'Videoclipe', roles: ['Cor'], pos: '50% 72%',
-      cover: 'monalisa-1', frames: ['monalisa-2', 'monalisa-3', 'monalisa-5', 'monalisa-4', 'monalisa-6'] },
+      cover: 'splitter-1', loop: 'splitter-loop', frames: ['splitter-2', 'splitter-5', 'splitter-3', 'splitter-4'] },
+    { t: 'Monalisa', type: 'Videoclipe', roles: ['Cor'],
+      cover: 'monalisa-1', loop: 'monalisa-loop', frames: ['monalisa-2', 'monalisa-3', 'monalisa-5', 'monalisa-6'] },
     { t: 'Bike SP', type: 'Série · vinheta de abertura', roles: ['Direção de arte', 'Montagem'],
       cover: 'bike-1', loop: 'bike-loop', frames: ['bike-2', 'bike-3', 'bike-4', 'bike-5'] },
     { t: 'Palavra Expressa', type: 'Série', roles: ['Montagem', 'Cor', 'Motion', 'Coordenação de pós'],
-      cover: 'pe-1', frames: ['pe-2', 'pe-3', 'pe-4', 'pe-5'] },
+      cover: 'pe-1', loop: 'pe-loop', frames: ['pe-2', 'pe-3', 'pe-4', 'pe-5'] },
     { t: 'Capital do Basquete', type: 'Filme', roles: ['Direção de arte', 'Motion', 'Coordenação de pós'], extra: 'Imagens com IA' },
     { t: 'Futebois', type: 'Filme · direção Bruno Badain', roles: ['Direção', 'Direção de arte'],
       cover: 'futebois-1', loop: 'futebois-loop', frames: ['futebois-2', 'futebois-3', 'futebois-4', 'futebois-5'] },
     { t: 'Sangue e Suor', type: 'Curta documental', roles: ['Direção'], extra: ['Produção', 'Pós-produção'], link: 'https://vimeo.com/mangamecanicafilmes/sangueesuortrailer' },
     { t: 'Nervo Errante', type: 'Curta', roles: ['Direção'],
-      cover: 'nervo-3', frames: ['nervo-1', 'nervo-2', 'nervo-5', 'nervo-louros'], link: 'https://vimeo.com/1181257436/0696cd3a59' },
+      cover: 'nervo-3', loop: 'nervo-loop', frames: ['nervo-1', 'nervo-2', 'nervo-5', 'nervo-louros'], link: 'https://vimeo.com/1181257436/0696cd3a59' },
     { t: 'Big Food', type: 'Documentário', roles: ['Motion', 'Direção de arte'],
-      cover: 'bigfood-1', frames: ['bigfood-2', 'bigfood-3', 'bigfood-4'] },
+      cover: 'bigfood-1', loop: 'bigfood-loop', frames: ['bigfood-2', 'bigfood-3', 'bigfood-4', 'bigfood-5'] },
     { t: 'Habitar', type: 'Filme', roles: ['Coordenação de pós', 'Motion'] },
     { t: 'Som em Construção', type: 'Série', roles: ['Motion'] },
   ];
@@ -249,7 +251,7 @@ nav a:hover{color:var(--ink)}
       sec.append(card(w));
       if (w.frames && w.frames.length) {
         const st = mk('div', 'strip');
-        w.frames.forEach((f, i) => {
+        w.frames.slice(0, 4).forEach((f, i) => {
           const fb = mk('button'); fb.setAttribute('aria-label', w.t + ', frame ' + (i + 1));
           const im = mk('img'); im.src = F + f + '-s.jpg'; im.alt = ''; im.loading = 'lazy'; fb.append(im);
           fb.addEventListener('click', () => openWork(w, fb, i + 1)); st.append(fb);
