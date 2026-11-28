@@ -65,8 +65,15 @@ nav a:hover{color:var(--ink)}
 
 /* cor */
 .cor{padding:clamp(56px,8vw,112px) var(--pad)}
-.cor h2{font-weight:400;font-size:15px;color:var(--ink-2);margin-bottom:16px}
-.compare{position:relative;aspect-ratio:1920/822;overflow:hidden;user-select:none;background:#000}
+.cor h2{font-weight:400;font-size:15px;color:var(--ink-2);margin-right:auto}
+.cor-bar{max-width:min(100%,calc((100svh - 200px) * 16 / 9));margin-left:auto;margin-right:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font-size:14px;color:var(--ink-2);padding:7px 12px;border:1px solid var(--line);border-radius:999px;min-height:38px}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{color:#000;background:var(--ink);border-color:var(--ink)}
+.seg button[disabled]{opacity:.35;cursor:default}
+.cor-cap{max-width:min(100%,calc((100svh - 200px) * 16 / 9));margin:12px auto 0;color:var(--ink-2);font-size:14px}
+.compare{position:relative;aspect-ratio:16/9;max-width:min(100%,calc((100svh - 200px) * 16 / 9));margin:0 auto;overflow:hidden;user-select:none;background:#000}
 .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .compare .tag{position:absolute;top:12px;z-index:3;font-size:13px;background:rgba(0,0,0,.65);padding:5px 9px}
 .compare .b{left:12px}.compare .a{right:12px}
@@ -132,15 +139,20 @@ nav a:hover{color:var(--ink)}
     <div class="grid" id="grid"></div>
   </section>
 
-  <section class="cor" aria-labelledby="corT">
-    <h2 id="corT">Cor</h2>
+  <section class="cor" id="cor" aria-labelledby="corT">
+    <div class="cor-bar">
+      <h2 id="corT">Cor</h2>
+      <div class="seg" id="corEx" role="group" aria-label="Exemplo"></div>
+      <div class="seg" id="corBase" role="group" aria-label="Comparar com"></div>
+    </div>
     <div class="compare" data-compare>
-      <img src="assets/cor/monalisa-antes.jpg" alt="Frame do clipe Monalisa sem tratamento de cor" />
-      <img class="after" src="assets/cor/monalisa-depois.jpg" alt="O mesmo frame com a cor final" />
-      <span class="tag b" aria-hidden="true">Antes</span><span class="tag a" aria-hidden="true">Depois</span>
+      <img class="before" alt="" />
+      <img class="after" alt="" />
+      <span class="tag b" id="tagB" aria-hidden="true">Log</span><span class="tag a" aria-hidden="true">Cor Manga Mecânica</span>
       <div class="line" aria-hidden="true"></div><div class="knob" aria-hidden="true">⇄</div>
       <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da cor" />
     </div>
+    <p class="cor-cap" id="corCap"></p>
   </section>
 </main>
 
@@ -178,11 +190,12 @@ nav a:hover{color:var(--ink)}
       cover: 'nervo-3', frames: ['nervo-1', 'nervo-2', 'nervo-5', 'nervo-louros'], link: 'https://vimeo.com/1181257436/0696cd3a59' },
     { t: 'Monalisa', type: 'Videoclipe', roles: ['Cor'], big: true, pos: '50% 72%',
       cover: 'monalisa-1', frames: ['monalisa-2', 'monalisa-3', 'monalisa-5', 'monalisa-4', 'monalisa-6'] },
+    { t: 'Palavra Expressa', type: 'Série', roles: ['Montagem', 'Cor', 'Motion', 'Coordenação de pós'], big: true,
+      cover: 'pe-1', frames: ['pe-2', 'pe-3', 'pe-4', 'pe-5'] },
     { t: 'Splitter', type: 'Série · NBA', roles: ['Cor', 'Direção de arte', 'Motion'] },
     { t: 'Capital do Basquete', type: 'Filme', roles: ['Direção de arte', 'Motion', 'Coordenação de pós'], extra: 'Imagens com IA' },
     { t: 'Big Food', type: 'Documentário', roles: ['Motion', 'Direção de arte'],
       cover: 'bigfood-1', frames: ['bigfood-2', 'bigfood-3', 'bigfood-4'] },
-    { t: 'Palavra Expressa', type: 'Série', roles: ['Montagem', 'Cor', 'Motion', 'Coordenação de pós'] },
     { t: 'Futebois', type: 'Filme', roles: ['Direção', 'Direção de arte'] },
     { t: 'Habitar', type: 'Filme', roles: ['Coordenação de pós', 'Motion'] },
     { t: 'Som em Construção', type: 'Série', roles: ['Motion'] },
@@ -258,12 +271,42 @@ nav a:hover{color:var(--ink)}
   });
 
   /* comparador de cor */
+  const COR = [
+    { n: 'Palavra Expressa · ônibus', k: 'onibus', has709: true },
+    { n: 'Palavra Expressa · entrevista', k: 'professor', has709: true },
+    { n: 'Palavra Expressa · rua', k: 'rua', has709: true },
+    { n: 'Monalisa', k: 'monalisa', has709: false },
+  ];
   const cmp = document.querySelector('[data-compare]');
   if (cmp) {
-    const r = cmp.querySelector('input'), after = cmp.querySelector('.after');
-    const line = cmp.querySelector('.line'), knob = cmp.querySelector('.knob');
+    const r = cmp.querySelector('input'), before = cmp.querySelector('.before'), after = cmp.querySelector('.after');
+    const line = cmp.querySelector('.line'), knob = cmp.querySelector('.knob'), tagB = document.getElementById('tagB');
+    const exBox = document.getElementById('corEx'), baseBox = document.getElementById('corBase'), cap = document.getElementById('corCap');
+    let ex = COR[0], base = 'log';
     const upd = v => { after.style.clipPath = 'inset(0 0 0 ' + v + '%)'; line.style.left = v + '%'; knob.style.left = v + '%'; };
-    r.addEventListener('input', () => upd(r.value)); upd(r.value);
+    const render = () => {
+      if (base === '709' && !ex.has709) base = 'log';
+      before.src = 'assets/cor/' + ex.k + '-' + base + '.jpg';
+      after.src = 'assets/cor/' + ex.k + '-cor.jpg';
+      before.alt = ex.n + ', ' + (base === 'log' ? 'imagem original em Log' : 'conversão técnica Rec.709');
+      after.alt = ex.n + ', cor final feita pela Manga Mecânica';
+      tagB.textContent = base === 'log' ? 'Log' : 'Rec.709';
+      cap.textContent = ex.n;
+      exBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === ex.k)));
+      baseBox.querySelectorAll('button').forEach(b => {
+        b.setAttribute('aria-pressed', String(b.dataset.b === base));
+        b.disabled = b.dataset.b === '709' && !ex.has709;
+      });
+    };
+    COR.forEach((c, i) => {
+      const b = document.createElement('button'); b.textContent = String(i + 1); b.dataset.k = c.k;
+      b.setAttribute('aria-label', c.n); b.addEventListener('click', () => { ex = c; render(); }); exBox.append(b);
+    });
+    [['log', 'Log'], ['709', 'Rec.709']].forEach(([k, t]) => {
+      const b = document.createElement('button'); b.textContent = t; b.dataset.b = k;
+      b.addEventListener('click', () => { base = k; render(); }); baseBox.append(b);
+    });
+    r.addEventListener('input', () => upd(r.value)); upd(r.value); render();
   }
 }
 </script>
