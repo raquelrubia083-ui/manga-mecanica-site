@@ -44,19 +44,24 @@ nav a:hover{color:var(--ink)}
 .hero .on{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%,transparent 75%,rgba(0,0,0,.55));pointer-events:none}
 
-/* filmes */
-.film{padding:var(--gap) var(--gap) 0}
-.film:last-child{padding-bottom:var(--gap)}
-.cover{position:relative;display:block;aspect-ratio:21/9;overflow:hidden;background:#111}
-.cover img,.cover video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-a.cover:hover img{transform:scale(1.02)}
-.cover .t{position:absolute;left:20px;bottom:16px;right:20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-shadow:0 1px 12px rgba(0,0,0,.7)}
-.cover .t h2{font-weight:400;font-size:clamp(18px,2vw,24px)}
-.cover .t span{font-size:14px;color:var(--accent);white-space:nowrap}
-.strip{display:flex;gap:var(--gap);margin-top:var(--gap)}
-.strip button{flex:1 1 0;aspect-ratio:16/9;overflow:hidden;background:#111}
-.strip img{width:100%;height:100%;object-fit:cover;transition:opacity .3s,transform .6s}
-.strip button:hover img{opacity:.8;transform:scale(1.03)}
+/* trabalhos */
+.works{padding:clamp(40px,6vw,80px) var(--gap) var(--gap)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding:0 calc(var(--pad) - var(--gap)) 24px}
+.filters button{font-size:15px;color:var(--ink-2);padding:8px 14px;border:1px solid var(--line);border-radius:999px;min-height:40px;transition:color .2s,border-color .2s,background .2s}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed=true]{color:#000;background:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.work{position:relative;display:block;width:100%;text-align:left;aspect-ratio:16/9;overflow:hidden;background:#141414}
+.work.big{grid-column:1/-1;aspect-ratio:21/9}
+.work img,.work video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.work:hover img,.work:hover video{transform:scale(1.02)}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.7));pointer-events:none}
+.work .t{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.work h3{font-weight:400;font-size:clamp(17px,1.8vw,22px)}
+.work .tags{font-size:13px;color:#cfcac2;text-align:right}
+.work.noimg{display:grid;place-items:center}
+.work.noimg .big-t{font-size:clamp(28px,4vw,56px);font-weight:500;color:#2c2a27;letter-spacing:-.01em;text-transform:uppercase}
+.work[hidden]{display:none}
 
 /* cor */
 .cor{padding:clamp(56px,8vw,112px) var(--pad)}
@@ -91,10 +96,10 @@ a.cover:hover img{transform:scale(1.02)}
 @media (max-width:700px){
   .brand img{height:42px}
   nav{gap:18px}
-  .cover{aspect-ratio:16/10}
-  .cover .t{left:12px;right:12px;bottom:10px}
-  .strip{flex-wrap:wrap}
-  .strip button{flex:1 1 calc(50% - var(--gap))}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .work.big{aspect-ratio:16/9}
+  .work .t{flex-direction:column;gap:2px;left:12px;bottom:10px}
+  .work .tags{text-align:left}
   .contact{grid-template-columns:minmax(0,1fr)}
   .contact > img{height:80px}
   .links{justify-content:flex-start;flex-direction:column}
@@ -121,53 +126,11 @@ a.cover:hover img{transform:scale(1.02)}
     </video>
   </section>
 
-  <div id="filmes">
-    <!-- CAPAS COM TRAILER EM LOOP: troque o <img> da capa por
-         <video autoplay muted loop playsinline preload="none" poster="assets/frames/NOME.jpg"><source src="assets/videos/NOME-loop.mp4" type="video/mp4" /></video>
-         (trecho de ~30 s do trailer, sem som, 1080p, até ~8 MB) -->
-
-    <section class="film" aria-label="Nervo Errante">
-      <a class="cover" href="https://vimeo.com/1181257436/0696cd3a59" target="_blank" rel="noopener">
-        <img src="assets/frames/nervo-3.jpg" alt="Nervo Errante" loading="lazy" />
-        <div class="t"><h2>Nervo Errante</h2><span>Assistir ↗</span></div>
-      </a>
-      <div class="strip" data-film="Nervo Errante">
-        <button data-full="assets/frames/nervo-1.jpg"><img src="assets/frames/nervo-1-s.jpg" alt="Nervo Errante, frame 1" loading="lazy" /></button>
-        <button data-full="assets/frames/nervo-2.jpg"><img src="assets/frames/nervo-2-s.jpg" alt="Nervo Errante, frame 2" loading="lazy" /></button>
-        <button data-full="assets/frames/nervo-5.jpg"><img src="assets/frames/nervo-5-s.jpg" alt="Nervo Errante, frame 3" loading="lazy" /></button>
-        <button data-full="assets/frames/nervo-louros.jpg"><img src="assets/frames/nervo-louros-s.jpg" alt="Nervo Errante, prêmios e seleções em festivais" loading="lazy" /></button>
-      </div>
-    </section>
-
-    <!-- [PENDENTE] link do clipe: troque <div class="cover"> por <a class="cover" href="..." target="_blank" rel="noopener"> e ponha <span>Assistir ↗</span> depois do h2 -->
-    <section class="film" aria-label="Monalisa">
-      <div class="cover">
-        <img style="object-position:50% 72%" src="assets/frames/monalisa-1.jpg" alt="Monalisa, a vocalista à frente da banda no topo do prédio" loading="lazy" />
-        <div class="t"><h2>Monalisa</h2></div>
-      </div>
-      <div class="strip" data-film="Monalisa">
-        <button data-full="assets/frames/monalisa-2.jpg"><img src="assets/frames/monalisa-2-s.jpg" alt="Monalisa, a vocalista com o braço erguido" loading="lazy" /></button>
-        <button data-full="assets/frames/monalisa-3.jpg"><img src="assets/frames/monalisa-3-s.jpg" alt="Monalisa, a vocalista cantando com a cidade ao fundo" loading="lazy" /></button>
-        <button data-full="assets/frames/monalisa-5.jpg"><img src="assets/frames/monalisa-5-s.jpg" alt="Monalisa, vista aérea do show no topo do prédio" loading="lazy" /></button>
-        <button data-full="assets/frames/monalisa-4.jpg"><img src="assets/frames/monalisa-4-s.jpg" alt="Monalisa, vocalistas e guitarrista" loading="lazy" /></button>
-        <button data-full="assets/frames/monalisa-6.jpg"><img src="assets/frames/monalisa-6-s.jpg" alt="Monalisa, o palco no terraço e a cidade à noite" loading="lazy" /></button>
-      </div>
-    </section>
-
-    <!-- [PENDENTE] link das animações -->
-    <section class="film" aria-label="Big Food">
-      <div class="cover">
-        <img src="assets/frames/bigfood-1.jpg" alt="Big Food" loading="lazy" />
-        <div class="t"><h2>Big Food</h2></div>
-      </div>
-      <div class="strip" data-film="Big Food">
-        <button data-full="assets/frames/bigfood-2.jpg"><img src="assets/frames/bigfood-2-s.jpg" alt="Big Food, frame 1" loading="lazy" /></button>
-        <button data-full="assets/frames/bigfood-3.jpg"><img src="assets/frames/bigfood-3-s.jpg" alt="Big Food, frame 2" loading="lazy" /></button>
-        <button data-full="assets/frames/bigfood-4.jpg"><img src="assets/frames/bigfood-4-s.jpg" alt="Big Food, frame 3" loading="lazy" /></button>
-      </div>
-    </section>
-
-  </div>
+  <!-- TRABALHOS: a lista fica no script (const WORKS). Para cada trabalho: título, tipo, funções, capa, loop, frames, link. -->
+  <section class="works" id="filmes" aria-label="Trabalhos">
+    <div class="filters" id="filters" role="group" aria-label="Filtrar por função"></div>
+    <div class="grid" id="grid"></div>
+  </section>
 
   <section class="cor" aria-labelledby="corT">
     <h2 id="corT">Cor</h2>
@@ -198,7 +161,7 @@ a.cover:hover img{transform:scale(1.02)}
   <button class="x" id="vX" aria-label="Fechar">✕</button>
   <button class="p" id="vP" aria-label="Anterior">‹</button>
   <button class="n" id="vN" aria-label="Próximo">›</button>
-  <p class="c" id="vC"></p>
+  <p class="c"><span id="vC"></span> <a id="vL" href="#" target="_blank" rel="noopener" hidden style="color:var(--accent);margin-left:12px">Assistir ↗</a></p>
 </div>
 
 <script>
@@ -206,6 +169,57 @@ a.cover:hover img{transform:scale(1.02)}
   const header = document.getElementById('topo');
   const onScroll = () => header.classList.toggle('solid', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* trabalhos */
+  const ROLES = ['Direção', 'Direção de arte', 'Montagem', 'Cor', 'Motion', 'Coordenação de pós'];
+  const F = 'assets/frames/';
+  const WORKS = [
+    { t: 'Nervo Errante', type: 'Curta', roles: ['Direção'], big: true,
+      cover: 'nervo-3', frames: ['nervo-1', 'nervo-2', 'nervo-5', 'nervo-louros'], link: 'https://vimeo.com/1181257436/0696cd3a59' },
+    { t: 'Monalisa', type: 'Videoclipe', roles: ['Cor'], big: true, pos: '50% 72%',
+      cover: 'monalisa-1', frames: ['monalisa-2', 'monalisa-3', 'monalisa-5', 'monalisa-4', 'monalisa-6'] },
+    { t: 'Splitter', type: 'Série · NBA', roles: ['Cor', 'Direção de arte', 'Motion'] },
+    { t: 'Capital do Basquete', type: 'Filme', roles: ['Direção de arte', 'Motion', 'Coordenação de pós'], extra: 'Imagens com IA' },
+    { t: 'Big Food', type: 'Documentário', roles: ['Motion', 'Direção de arte'],
+      cover: 'bigfood-1', frames: ['bigfood-2', 'bigfood-3', 'bigfood-4'] },
+    { t: 'Palavra Expressa', type: 'Série', roles: ['Montagem', 'Cor', 'Motion', 'Coordenação de pós'] },
+    { t: 'Futebois', type: 'Filme', roles: ['Direção', 'Direção de arte'] },
+    { t: 'Habitar', type: 'Filme', roles: ['Coordenação de pós', 'Motion'] },
+    { t: 'Som em Construção', type: 'Série', roles: ['Motion'] },
+  ];
+
+  const grid = document.getElementById('grid');
+  const filters = document.getElementById('filters');
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+
+  WORKS.forEach((w, i) => {
+    const b = mk('button', 'work' + (w.big ? ' big' : '') + (w.cover ? '' : ' noimg'));
+    b.dataset.roles = w.roles.join('|');
+    b.setAttribute('aria-label', w.t + ', ' + w.type);
+    if (w.loop) {
+      const v = mk('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+      v.poster = F + w.cover + '.jpg'; v.src = 'assets/videos/' + w.loop; b.append(v);
+    } else if (w.cover) {
+      const im = mk('img'); im.src = F + w.cover + '.jpg'; im.alt = ''; im.loading = 'lazy';
+      if (w.pos) im.style.objectPosition = w.pos; b.append(im);
+    } else {
+      b.append(mk('span', 'big-t', w.t));
+    }
+    const t = mk('div', 't');
+    t.append(mk('h3', '', w.t), mk('span', 'tags', w.type + '  ·  ' + w.roles.concat(w.extra || []).join(', ')));
+    b.append(t);
+    b.addEventListener('click', () => openWork(w, b));
+    grid.append(b);
+  });
+
+  const setFilter = role => {
+    filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.r === role)));
+    grid.querySelectorAll('.work').forEach(c => { c.hidden = role !== 'Todos' && !c.dataset.roles.split('|').includes(role); });
+  };
+  ['Todos'].concat(ROLES).forEach(r => {
+    const b = mk('button', '', r); b.dataset.r = r; b.addEventListener('click', () => setFilter(r)); filters.append(b);
+  });
+  setFilter('Todos');
 
   /* abertura e capas: vídeos em loop, só tocam quando estão na tela */
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -218,22 +232,20 @@ a.cover:hover img{transform:scale(1.02)}
     vids.forEach(v => vidObs.observe(v));
   }
 
-  /* visualizador de frames */
+  /* visualizador */
   const viewer = document.getElementById('viewer');
-  const vImg = document.getElementById('vImg');
-  const vC = document.getElementById('vC');
-  let list = [], idx = 0, film = '', opener = null;
-  const show = () => { vImg.src = list[idx]; vC.textContent = film + '  ·  ' + (idx + 1) + ' / ' + list.length; };
-  const open = (strip, i, btn) => {
-    list = [...strip.querySelectorAll('button')].map(b => b.dataset.full);
-    film = strip.dataset.film; idx = i; opener = btn;
+  const vImg = document.getElementById('vImg'), vC = document.getElementById('vC'), vL = document.getElementById('vL');
+  let list = [], idx = 0, cur = null, opener = null;
+  const show = () => { vImg.src = list[idx]; vC.textContent = cur.t + '  ·  ' + (idx + 1) + ' / ' + list.length; };
+  function openWork(w, btn) {
+    const fr = [w.cover].concat(w.frames || []).filter(Boolean);
+    if (!fr.length) { if (w.link) window.open(w.link, '_blank', 'noopener'); return; }
+    list = fr.map(f => F + f + '.jpg'); idx = 0; cur = w; opener = btn;
+    vL.hidden = !w.link; if (w.link) vL.href = w.link;
     show(); viewer.classList.add('open'); document.getElementById('vX').focus();
-  };
+  }
   const close = () => { viewer.classList.remove('open'); if (opener) opener.focus(); };
   const step = d => { idx = (idx + d + list.length) % list.length; show(); };
-  document.querySelectorAll('.strip').forEach(strip => {
-    [...strip.querySelectorAll('button')].forEach((b, i) => b.addEventListener('click', () => open(strip, i, b)));
-  });
   document.getElementById('vX').addEventListener('click', close);
   document.getElementById('vP').addEventListener('click', () => step(-1));
   document.getElementById('vN').addEventListener('click', () => step(1));
