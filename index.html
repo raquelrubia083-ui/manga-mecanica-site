@@ -7,7 +7,9 @@
 <meta name="description" content="Manga Mecânica Filmes, produtora audiovisual. Santo André, SP." />
 <meta property="og:title" content="Manga Mecânica Filmes" />
 <meta property="og:image" content="assets/frames/nervo-1.jpg" />
-<link rel="icon" href="assets/logo-manga-mecanica.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -98,6 +100,15 @@ nav a:hover{color:var(--ink)}
 .place{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--ink-2);font-size:14px;padding-top:28px;border-top:1px solid var(--line)}
 
 /* visualizador */
+.player{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center}
+.player.open{display:flex}
+.player .box{width:min(92vw,calc(84vh * 16 / 9));aspect-ratio:16/9;background:#000}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.player .x{position:absolute;top:12px;right:12px;width:48px;height:48px;display:grid;place-items:center;font-size:26px;color:var(--ink-2)}
+.player .x:hover{color:var(--ink)}
+.player .c{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:14px;color:var(--ink-2)}
+.work .play{position:absolute;top:16px;right:16px;z-index:2;font-size:14px;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:999px;color:var(--ink);transition:background .2s}
+.work:hover .play{background:var(--accent);color:#000}
 .viewer{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center}
 .viewer.open{display:flex}
 .viewer img{max-width:92vw;max-height:84vh;object-fit:contain}
@@ -181,12 +192,18 @@ nav a:hover{color:var(--ink)}
   <div class="place"><span>Santo André, SP</span><span>© 2026</span></div>
 </footer>
 
+<div class="player" id="player" role="dialog" aria-modal="true" aria-label="Vídeo">
+  <div class="box" id="pBox"></div>
+  <button class="x" id="pX" aria-label="Fechar vídeo">✕</button>
+  <p class="c" id="pC"></p>
+</div>
+
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Frames">
   <img id="vImg" alt="" />
   <button class="x" id="vX" aria-label="Fechar">✕</button>
   <button class="p" id="vP" aria-label="Anterior">‹</button>
   <button class="n" id="vN" aria-label="Próximo">›</button>
-  <p class="c"><span id="vC"></span> <a id="vL" href="#" target="_blank" rel="noopener" hidden style="color:var(--accent);margin-left:12px">Assistir ↗</a></p>
+  <p class="c"><span id="vC"></span> <button id="vL" hidden style="color:var(--accent);margin-left:12px;font-size:14px">▶ Assistir</button></p>
 </div>
 
 <script>
@@ -244,7 +261,8 @@ nav a:hover{color:var(--ink)}
     const t = mk('div', 't');
     t.append(mk('h3', '', w.t), mk('span', 'tags', [w.type].concat(w.roles.concat(w.extra || []).length ? [w.roles.concat(w.extra || []).join(', ')] : []).join('  ·  ')));
     b.append(t);
-    b.addEventListener('click', () => openWork(w, b, 0));
+    if (w.link) b.append(mk('span', 'play', '▶ Assistir'));
+    b.addEventListener('click', () => (w.link ? playWork(w, b) : openWork(w, b, 0)));
     return b;
   };
   WORKS.forEach(w => {
@@ -291,12 +309,45 @@ nav a:hover{color:var(--ink)}
   const show = () => { vImg.src = list[idx]; vC.textContent = cur.t + '  ·  ' + (idx + 1) + ' / ' + list.length; };
   function openWork(w, btn, start) {
     const fr = [w.cover].concat(w.frames || []).filter(Boolean);
-    if (!fr.length) { if (w.link) window.open(w.link, '_blank', 'noopener'); return; }
+    if (!fr.length) { if (w.link) playWork(w, btn); return; }
     list = fr.map(f => F + f + '.jpg'); idx = start || 0; cur = w; opener = btn;
-    vL.hidden = !w.link; if (w.link) vL.href = w.link;
+    vL.hidden = !w.link;
     show(); viewer.classList.add('open'); document.getElementById('vX').focus();
   }
   const close = () => { viewer.classList.remove('open'); if (opener) opener.focus(); };
+  vL.addEventListener('click', () => { const w = cur, o = opener; viewer.classList.remove('open'); playWork(w, o); });
+
+  /* player embutido (Vimeo / YouTube) */
+  const player = document.getElementById('player'), pBox = document.getElementById('pBox'), pC = document.getElementById('pC');
+  let pOpener = null;
+  const yt = u => { const m = u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m && m[1]; };
+  async function embedSrc(link) {
+    const id = yt(link);
+    if (id) return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    if (/youtube\.com\/playlist/.test(link)) { const l = new URL(link).searchParams.get('list'); return 'https://www.youtube-nocookie.com/embed/videoseries?list=' + l + '&autoplay=1'; }
+    const v = link.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([\da-f]+))?/);
+    if (v) return 'https://player.vimeo.com/video/' + v[1] + '?autoplay=1&title=0&byline=0&portrait=0' + (v[2] ? '&h=' + v[2] : '');
+    if (/vimeo\.com/.test(link)) {
+      const r = await fetch('https://vimeo.com/api/oembed.json?url=' + encodeURIComponent(link));
+      const j = await r.json(); const m = (j.html || '').match(/src="([^"]+)"/);
+      if (m) return m[1].replace(/&amp;/g, '&') + '&autoplay=1';
+    }
+    return null;
+  }
+  async function playWork(w, btn) {
+    pOpener = btn; pC.textContent = w.t; pBox.textContent = '';
+    player.classList.add('open'); document.getElementById('pX').focus();
+    let src = null;
+    try { src = await embedSrc(w.link); } catch (e) { src = null; }
+    if (!src) { player.classList.remove('open'); window.open(w.link, '_blank', 'noopener'); return; }
+    const f = document.createElement('iframe');
+    f.src = src; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = w.t;
+    pBox.append(f);
+  }
+  const pClose = () => { player.classList.remove('open'); pBox.textContent = ''; if (pOpener) pOpener.focus(); };
+  document.getElementById('pX').addEventListener('click', pClose);
+  player.addEventListener('click', e => { if (e.target === player) pClose(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && player.classList.contains('open')) pClose(); });
   const step = d => { idx = (idx + d + list.length) % list.length; show(); };
   document.getElementById('vX').addEventListener('click', close);
   document.getElementById('vP').addEventListener('click', () => step(-1));
