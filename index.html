@@ -148,9 +148,10 @@ nav a:hover{color:var(--ink)}
   <h1 class="vh">Manga Mecânica Filmes</h1>
 
   <!-- ABERTURA: compilado com o logo animado no centro.
-       Versão provisória feita com frames; trocar assets/videos/abertura.mp4 pelo compilado com trechos de vídeo. -->
+       Compilado com trechos dos trabalhos; abertura-vert.mp4 é a versão em pé para celular (logo menor, com margem). -->
   <section class="hero" aria-label="Abertura">
     <video class="on" autoplay muted loop playsinline preload="auto" poster="assets/videos/abertura-poster.jpg" aria-label="Compilado dos trabalhos da Manga Mecânica Filmes">
+      <source src="assets/videos/abertura-vert.mp4" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)" />
       <source src="assets/videos/abertura-720.mp4" type="video/mp4" media="(max-width: 900px)" />
       <source src="assets/videos/abertura.mp4" type="video/mp4" />
     </video>
