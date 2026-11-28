@@ -103,7 +103,7 @@ nav a:hover{color:var(--ink)}
 .player{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center}
 .player.open{display:flex}
 .player .box{width:min(92vw,calc(84vh * 16 / 9));aspect-ratio:16/9;background:#000}
-.player iframe{width:100%;height:100%;border:0;display:block}
+.player iframe,.player video{width:100%;height:100%;border:0;display:block;background:#000}
 .player .x{position:absolute;top:12px;right:12px;width:48px;height:48px;display:grid;place-items:center;font-size:26px;color:var(--ink-2)}
 .player .x:hover{color:var(--ink)}
 .player .c{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:14px;color:var(--ink-2)}
@@ -225,9 +225,9 @@ nav a:hover{color:var(--ink)}
     { t: 'Bike SP', type: 'Série · vinheta de abertura', roles: ['Direção de arte', 'Montagem'],
       cover: 'bike-1', loop: 'bike-loop', frames: ['bike-2', 'bike-3', 'bike-4', 'bike-5'] },
     { t: 'Palavra Expressa', type: 'Série', roles: ['Montagem', 'Cor', 'Motion', 'Coordenação de pós'],
-      cover: 'pe-1', loop: 'pe-loop', frames: ['pe-2', 'pe-3', 'pe-4', 'pe-5'] },
+      cover: 'pe-1', loop: 'pe-loop', frames: ['pe-luciany', 'pe-veronica', 'pe-2', 'pe-luciany2'], trailer: 'pe-trailer' },
     { t: 'Capital do Basquete', type: 'Filme', roles: ['Direção de arte', 'Motion', 'Coordenação de pós'], extra: 'Imagens com IA',
-      cover: 'cdb-1', loop: 'cdb-loop', frames: ['cdb-2', 'cdb-3', 'cdb-4', 'cdb-5'] },
+      cover: 'cdb-1', loop: 'cdb-loop', frames: ['cdb-6', 'cdb-7', 'cdb-8', 'cdb-9'], trailer: 'cdb-trailer' },
     { t: 'Futebois', type: 'Filme · direção Bruno Badain', roles: ['Direção', 'Direção de arte'],
       cover: 'futebois-1', loop: 'futebois-loop', frames: ['futebois-2', 'futebois-3', 'futebois-4', 'futebois-5'] },
     { t: 'Sangue e Suor', type: 'Curta documental', roles: ['Direção'], extra: ['Produção', 'Pós-produção'],
@@ -261,8 +261,8 @@ nav a:hover{color:var(--ink)}
     const t = mk('div', 't');
     t.append(mk('h3', '', w.t), mk('span', 'tags', [w.type].concat(w.roles.concat(w.extra || []).length ? [w.roles.concat(w.extra || []).join(', ')] : []).join('  ·  ')));
     b.append(t);
-    if (w.link) b.append(mk('span', 'play', '▶ Assistir'));
-    b.addEventListener('click', () => (w.link ? playWork(w, b) : openWork(w, b, 0)));
+    if (w.link || w.trailer) b.append(mk('span', 'play', '▶ Assistir'));
+    b.addEventListener('click', () => (w.link || w.trailer ? playWork(w, b) : openWork(w, b, 0)));
     return b;
   };
   WORKS.forEach(w => {
@@ -309,9 +309,9 @@ nav a:hover{color:var(--ink)}
   const show = () => { vImg.src = list[idx]; vC.textContent = cur.t + '  ·  ' + (idx + 1) + ' / ' + list.length; };
   function openWork(w, btn, start) {
     const fr = [w.cover].concat(w.frames || []).filter(Boolean);
-    if (!fr.length) { if (w.link) playWork(w, btn); return; }
+    if (!fr.length) { if (w.link || w.trailer) playWork(w, btn); return; }
     list = fr.map(f => F + f + '.jpg'); idx = start || 0; cur = w; opener = btn;
-    vL.hidden = !w.link;
+    vL.hidden = !(w.link || w.trailer);
     show(); viewer.classList.add('open'); document.getElementById('vX').focus();
   }
   const close = () => { viewer.classList.remove('open'); if (opener) opener.focus(); };
@@ -337,6 +337,12 @@ nav a:hover{color:var(--ink)}
   async function playWork(w, btn) {
     pOpener = btn; pC.textContent = w.t; pBox.textContent = '';
     player.classList.add('open'); document.getElementById('pX').focus();
+    if (w.trailer && !w.link) {
+      const v = document.createElement('video');
+      v.src = 'assets/videos/' + w.trailer + '.mp4'; v.controls = true; v.autoplay = true; v.playsInline = true;
+      v.poster = F + w.cover + '.jpg'; pBox.append(v); v.play().catch(() => {});
+      return;
+    }
     let src = null;
     try { src = await embedSrc(w.link); } catch (e) { src = null; }
     if (!src) { player.classList.remove('open'); window.open(w.link, '_blank', 'noopener'); return; }
@@ -365,6 +371,8 @@ nav a:hover{color:var(--ink)}
     { n: 'Palavra Expressa · ônibus', k: 'onibus', has709: true },
     { n: 'Palavra Expressa · entrevista', k: 'professor', has709: true },
     { n: 'Palavra Expressa · rua', k: 'rua', has709: true },
+    { n: 'Palavra Expressa · Luciany', k: 'luciany', has709: true },
+    { n: 'Palavra Expressa · Veronica', k: 'veronica', has709: true },
     { n: 'Monalisa', k: 'monalisa', has709: false },
   ];
   const cmp = document.querySelector('[data-compare]');
