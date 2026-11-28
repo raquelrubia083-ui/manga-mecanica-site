@@ -3,592 +3,368 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Manga Mecânica</title>
-<meta name="description" content="Manga Mecânica — cor, montagem, finalização e direção para filmes, séries, clipes e documentários. ABC / Grande São Paulo." />
+<title>Manga Mecânica Filmes</title>
+<meta name="description" content="Manga Mecânica Filmes: produtora audiovisual do ABC paulista. Documentário, videoclipe, institucional, cor e finalização." />
+<meta property="og:title" content="Manga Mecânica Filmes" />
+<meta property="og:description" content="Produtora audiovisual do ABC paulista. Documentário, videoclipe, institucional, cor e finalização." />
+<meta property="og:image" content="assets/covers/nervo-errante.jpg" />
+<link rel="icon" href="assets/logo-manga-mecanica.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/*
+  VOICE: sóbrio, de cinema; o trabalho fala, o texto só situa.
+  IDEA: uma sala escura de exibição; o site é a tela, os créditos e o programa da mostra.
+  PICTURE: o frame do Nervo Errante ocupando a primeira tela (depois, o loop).
+  COLOUR and TYPE: preto de sala, branco de crédito, laranja-manga como único acento; Fira Sans, irmã da letra do logo.
+  LAYOUT: tela cheia → prêmios → grade de trabalhos → cor → serviços → quem somos → contato.
+*/
+:root{
+  --bg:#0b0b0b; --bg-2:#141414; --ink:#f4f1ec; --ink-2:#a8a39b; --ink-3:#6b665f;
+  --line:#262422; --accent:#ff9a1f;
+  --font:'Fira Sans','Helvetica Neue',Arial,sans-serif;
+  --pad:max(5vw,20px); --header:68px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header)}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 16px;z-index:999}
+.skip:focus{top:8px}
+h1,h2,h3{font-weight:700;line-height:1.05;text-wrap:balance}
+.label{font-size:13px;color:var(--ink-3);font-weight:500;margin-bottom:28px}
+.band{padding:clamp(64px,9vw,128px) var(--pad)}
+.wrap{max-width:1240px;margin:0 auto}
 
-  :root {
-    --black: #000;
-    --white: #fff;
-    --gray-1: #999;
-    --gray-2: #666;
-    --gray-3: #383838;
-    --gray-4: #1a1a1a;
-    --line: #1c1c1c;
-    --accent: #ffb020;
-    --gap: 2px;
-    --header-h: 56px;
-    --font: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  }
+/* header */
+header{position:fixed;inset:0 0 auto;height:var(--header);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--pad);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(11,11,11,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-color:var(--line)}
+.brand img{height:52px;width:auto}
+nav ul{display:flex;gap:clamp(16px,2.4vw,32px);list-style:none;align-items:center}
+nav a{text-decoration:none;font-size:15px;color:var(--ink-2);transition:color .2s}
+nav a:hover{color:var(--ink)}
+nav .cta{color:var(--bg);background:var(--accent);padding:10px 16px;font-weight:500}
+nav .cta:hover{color:var(--bg);background:#ffb04d}
 
-  html { scroll-behavior: smooth; }
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:calc(var(--header) + 40px) var(--pad) clamp(40px,6vw,80px)}
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-media img,.hero-media video{width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.55) 0%,rgba(11,11,11,0) 30%,rgba(11,11,11,.15) 55%,rgba(11,11,11,.92) 100%)}
+.hero-text{position:relative;max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,64px)}
+.hero p{color:var(--ink-2);font-size:18px;max-width:46ch}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;text-decoration:none;font-weight:500;font-size:16px;border:1px solid var(--ink);transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn.primary:hover{background:#ffb04d;border-color:#ffb04d}
+.hero-credit{position:absolute;right:var(--pad);top:calc(var(--header) + 20px);font-size:13px;color:var(--ink-2)}
 
-  body {
-    background: var(--black);
-    color: var(--white);
-    font-family: var(--font);
-    font-weight: 300;
-    -webkit-font-smoothing: antialiased;
-    padding-top: var(--header-h);
-  }
+/* prêmios */
+.awards{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px var(--pad)}
+.awards .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.award b{display:block;font-weight:500;font-size:17px}
+.award span{display:block;color:var(--ink-2);font-size:15px}
+.award.sel span{line-height:1.5}
 
-  a { color: inherit; }
+/* trabalhos */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.work{grid-column:span 6;text-decoration:none;color:inherit}
+.work.big{grid-column:span 12}
+.work .frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg-2)}
+.work.big .frame{aspect-ratio:21/9}
+.work .frame img,.work .frame video{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+a.work:hover .frame img{transform:scale(1.03)}
+.meta{display:flex;justify-content:space-between;gap:16px;padding-top:14px;align-items:baseline;flex-wrap:wrap}
+.meta h3{font-size:22px;font-weight:500}
+.meta p{color:var(--ink-2);font-size:15px}
+.watch{position:absolute;left:16px;bottom:14px;font-size:14px;font-weight:500;background:rgba(11,11,11,.7);padding:8px 12px;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+a.work:hover .watch,a.work:focus-visible .watch{opacity:1;transform:none}
+@media (hover:none){.watch{opacity:1;transform:none}}
+.more{margin-top:56px;border-top:1px solid var(--line)}
+.more a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.more .t{font-size:20px;font-weight:400}
+.more .f{color:var(--ink-2);font-size:15px}
+.more .g{color:var(--accent);font-size:15px;font-weight:500;white-space:nowrap}
+.more a:hover .t{color:var(--accent)}
 
-  :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+/* cor */
+.cor{background:var(--bg-2)}
+.cor-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:36px}
+.cor h2,.sec-title{font-size:clamp(32px,4vw,48px)}
+.cor-head p{color:var(--ink-2);max-width:52ch}
+.compare{position:relative;aspect-ratio:1920/822;overflow:hidden;user-select:none;background:#000}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.compare .tag{position:absolute;top:14px;z-index:3;font-size:13px;font-weight:500;background:rgba(11,11,11,.75);padding:6px 10px}
+.compare .tag.b{left:14px}.compare .tag.a{right:14px}
+.compare .divider{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);z-index:2;transform:translateX(-1px);pointer-events:none}
+.compare .handle{position:absolute;top:50%;z-index:2;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;transform:translate(-50%,-50%);font-size:16px;pointer-events:none}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4}
+.cor .note{margin-top:14px;color:var(--ink-3);font-size:14px}
 
-  .visually-hidden {
-    position: absolute;
-    width: 1px; height: 1px;
-    padding: 0; margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
+/* serviços */
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:40px}
+.service{padding:28px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}
+.service:last-child{border-right:0;margin-right:0}
+.service h3{font-size:20px;font-weight:500;margin-bottom:10px}
+.service p{color:var(--ink-2);font-size:16px}
 
-  .skip-link {
-    position: absolute;
-    top: -48px;
-    left: 8px;
-    z-index: 999;
-    background: var(--white);
-    color: var(--black);
-    padding: 10px 16px;
-    font-size: 13px;
-    text-decoration: none;
-    transition: top 0.15s ease;
-  }
-  .skip-link:focus { top: 8px; }
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.about img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.about p{color:var(--ink-2);margin-top:18px;max-width:52ch}
+.about p strong{color:var(--ink);font-weight:500}
 
-  /* ── HEADER ── */
-  header {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    height: var(--header-h);
-    z-index: 200;
-    background: rgba(0,0,0,0.9);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 24px;
-    border-bottom: 0.5px solid var(--line);
-  }
+/* contato */
+.contact{border-top:1px solid var(--line);text-align:left}
+.contact h2{font-size:clamp(36px,5.5vw,72px);max-width:16ch}
+.contact p{color:var(--ink-2);margin:20px 0 32px;max-width:48ch}
+.contact .actions{display:flex;flex-wrap:wrap;gap:12px}
+.contact .addr{margin-top:24px;color:var(--ink-2);font-size:15px}
+footer{padding:28px var(--pad);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--ink-3);font-size:14px}
+footer img{height:30px;width:auto;opacity:.7}
 
-  .logo {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    text-decoration: none;
-  }
+/* entrada suave */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
 
-  .header-links {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-  }
-
-  .header-links a {
-    font-size: 11px;
-    color: var(--gray-1);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .header-links a:hover { color: var(--white); }
-
-  /* ── GRID DE TRABALHOS ── */
-  #trabalhos {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: var(--gap);
-    padding: var(--gap);
-  }
-
-  .card { grid-column: span 12; }
-  .card.c-7 { grid-column: span 7; }
-  .card.c-5 { grid-column: span 5; }
-  .card.c-4 { grid-column: span 4; }
-
-  .frame {
-    position: relative;
-    overflow: hidden;
-    background: #0a0a0a;
-    aspect-ratio: 16 / 9;
-  }
-  .card.wide .frame { aspect-ratio: 21 / 9; }
-  .card.tall .frame { aspect-ratio: 3 / 4; }
-  .card.c-5 .frame { aspect-ratio: 80 / 63; } /* mesma altura do c-7 16:9 ao lado */
-
-  .frame video, .frame img.cover {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    background: #0a0a0a;
-    transition: transform 0.6s ease, opacity 0.3s ease;
-  }
-  .card-link { display: block; text-decoration: none; color: inherit; }
-  .card-link:hover img.cover { transform: scale(1.02); }
-  .play {
-    position: absolute; right: 14px; bottom: 12px;
-    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-    background: rgba(0,0,0,0.6); padding: 6px 10px; opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .card-link:hover .play, .card-link:focus-visible .play { opacity: 1; }
-  @media (hover: none) { .play { opacity: 1; } }
-
-  /* ── MAIS TRABALHOS ── */
-  #mais { padding: 56px 24px 24px; border-top: 0.5px solid var(--line); }
-  .mais-lista { list-style: none; max-width: 980px; }
-  .mais-lista a {
-    display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: baseline;
-    padding: 16px 2px; border-bottom: 0.5px solid var(--line); text-decoration: none;
-  }
-  .mais-lista a:hover .m-title { color: var(--white); }
-  .m-title { font-size: 15px; color: #ddd; font-weight: 400; transition: color 0.2s; }
-  .m-role { font-size: 11px; color: var(--gray-1); letter-spacing: 0.04em; }
-  .m-go { font-size: 11px; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
-
-  .caption {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    padding: 8px 2px 20px;
-  }
-
-  .caption-title {
-    font-size: 13px;
-    color: #ddd;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-  }
-
-  .caption-role {
-    font-size: 11px;
-    color: var(--gray-1);
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  /* ── SEÇÃO COR ── */
-  #cor {
-    padding: 72px 24px 88px;
-    border-top: 0.5px solid var(--line);
-  }
-
-  .section-label {
-    font-size: 10px;
-    color: var(--gray-3);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    margin-bottom: 32px;
-    font-weight: 500;
-  }
-
-  .compare {
-    max-width: 980px;
-  }
-
-  .compare-frame {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: #0a0a0a;
-    touch-action: pan-y;
-  }
-
-  .compare-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    user-select: none;
-    -webkit-user-drag: none;
-    pointer-events: none;
-  }
-
-  .compare-after { clip-path: inset(0 50% 0 0); }
-
-  .compare-tag {
-    position: absolute;
-    top: 14px;
-    z-index: 2;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #eee;
-    background: rgba(0,0,0,0.55);
-    padding: 6px 10px;
-    pointer-events: none;
-  }
-  .compare-tag.before { left: 14px; }
-  .compare-tag.after { right: 14px; }
-
-  .compare-divider {
-    position: absolute;
-    top: 0; bottom: 0;
-    left: 50%;
-    width: 1px;
-    background: rgba(255,255,255,0.85);
-    transform: translateX(-0.5px);
-    pointer-events: none;
-    z-index: 3;
-  }
-
-  .compare-handle {
-    position: absolute;
-    top: 50%; left: 50%;
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255,255,255,0.85);
-    background: rgba(0,0,0,0.4);
-    transform: translate(-50%, -50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-    z-index: 3;
-    font-size: 13px;
-    color: #fff;
-  }
-
-  .compare-range {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    -webkit-appearance: none;
-    appearance: none;
-    background: transparent;
-    cursor: ew-resize;
-    z-index: 4;
-  }
-  .compare-range::-webkit-slider-runnable-track {
-    -webkit-appearance: none;
-    background: transparent;
-    height: 100%;
-  }
-  .compare-range::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 40px;
-    height: 100%;
-    background: transparent;
-    cursor: ew-resize;
-  }
-  .compare-range::-moz-range-track {
-    background: transparent;
-    height: 100%;
-    border: none;
-  }
-  .compare-range::-moz-range-thumb {
-    width: 40px;
-    height: 100%;
-    background: transparent;
-    border: none;
-    cursor: ew-resize;
-  }
-  .compare-range:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -3px;
-  }
-
-  .compare-hint {
-    font-size: 11px;
-    color: var(--gray-2);
-    letter-spacing: 0.03em;
-    margin-top: 14px;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 56px 24px 32px;
-    border-top: 0.5px solid var(--line);
-  }
-
-  .footer-services {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-    margin-bottom: 40px;
-  }
-
-  .footer-services li {
-    font-size: 11px;
-    color: var(--gray-1);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    border: 0.5px solid var(--gray-3);
-    padding: 7px 13px;
-  }
-
-  .footer-contact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px;
-    padding-top: 24px;
-    border-top: 0.5px solid var(--line);
-    margin-bottom: 24px;
-  }
-
-  .footer-contact a {
-    font-size: 13px;
-    color: var(--gray-1);
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    transition: color 0.2s;
-  }
-  .footer-contact a:hover { color: var(--white); }
-
-  .footer-copy {
-    font-size: 11px;
-    color: var(--gray-3);
-    letter-spacing: 0.04em;
-  }
-
-  /* ── MOBILE (testado a partir de 375px) ── */
-  @media (max-width: 640px) {
-    :root { --header-h: 50px; }
-    header { padding: 0 16px; }
-    .header-links { gap: 16px; }
-    .header-links a { font-size: 10px; }
-    .logo { font-size: 12px; }
-
-    .card, .card.c-7, .card.c-5, .card.c-4 { grid-column: 1 / -1; }
-    .card.wide .frame, .card.tall .frame, .card.c-5 .frame { aspect-ratio: 16 / 9; }
-
-    #cor { padding: 56px 16px 64px; }
-    #mais { padding: 48px 16px 16px; }
-    .mais-lista a { grid-template-columns: 1fr auto; }
-    .m-role { display: none; }
-    footer { padding: 48px 16px 24px; }
-    .compare-tag { font-size: 9px; padding: 5px 8px; }
-    .compare-handle { width: 34px; height: 34px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-  }
+@media (max-width:900px){
+  .hero-text,.cor-head,.about{grid-template-columns:minmax(0,1fr)}
+  .awards .wrap{grid-template-columns:minmax(0,1fr)}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .service:nth-child(2n){border-right:0;margin-right:0}
+}
+@media (max-width:600px){
+  :root{--header:60px}
+  nav li:not(.keep){display:none}
+  .brand img{height:34px}
+  .work,.work.big{grid-column:span 12}
+  .work.big .frame{aspect-ratio:16/9}
+  .services{grid-template-columns:minmax(0,1fr)}
+  .service{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:22px 0}
+  .more a{grid-template-columns:minmax(0,1fr) auto}
+  .more .f{display:none}
+  .hero{min-height:88svh}
+  .hero-credit{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#trabalhos">Pular para os trabalhos</a>
 
-<a class="skip-link" href="#trabalhos">Pular para os trabalhos</a>
-
-<header>
-  <a class="logo" href="#top">Manga Mecânica</a>
-  <ul class="header-links">
-    <li><a href="#cor">Cor</a></li>
-    <li><a href="#contato">Contato</a></li>
-  </ul>
+<header id="topo">
+  <a class="brand" href="#inicio" aria-label="Manga Mecânica Filmes, início">
+    <img src="assets/logo-manga-mecanica.png" alt="Manga Mecânica Filmes" width="448" height="271" />
+  </a>
+  <nav aria-label="Principal">
+    <ul>
+      <li><a href="#trabalhos">Trabalhos</a></li>
+      <li><a href="#cor">Cor</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Quem somos</a></li>
+      <li class="keep"><a class="cta" href="#contato">Orçamento</a></li>
+    </ul>
+  </nav>
 </header>
 
-<h1 class="visually-hidden">Manga Mecânica — produtora audiovisual, cor e montagem</h1>
+<main id="inicio">
 
-<main>
-
-  <!--
-    GRADE DE TRABALHOS
-    Cada .card mostra a capa (img.cover). Quando o loop existir, troque o <img> por:
-      <video class="reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-        poster="assets/covers/NOME.jpg"><source src="assets/videos/NOME.mp4" type="video/mp4" /></video>
-    O <a class="card-link"> leva ao vídeo completo (Vimeo/YouTube).
-  -->
-  <div id="trabalhos">
-
-    <article class="card wide" id="top">
-      <a class="card-link" href="https://vimeo.com/1181257436/0696cd3a59" target="_blank" rel="noopener">
-        <div class="frame">
-          <img class="cover" src="assets/covers/nervo-errante.jpg" alt="Nervo Errante — frame do curta" />
-          <span class="play" aria-hidden="true">Assistir trailer ↗</span>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media">
+      <!-- Quando o loop chegar: <video autoplay muted loop playsinline poster="assets/covers/nervo-errante.jpg"><source src="assets/videos/nervo-errante.mp4" type="video/mp4"></video> -->
+      <img src="assets/covers/nervo-errante.jpg" alt="Frame do curta Nervo Errante: uma mulher deitada no chão, de fones, olhando para a câmera" />
+    </div>
+    <span class="hero-credit">Nervo Errante, 2021</span>
+    <div class="hero-text">
+      <h1 id="hero-title">Filmes, clipes e documentários feitos com cuidado de cinema.</h1>
+      <div>
+        <p>Somos uma produtora do ABC paulista. Cuidamos do projeto inteiro, do roteiro à cor final, ou entramos só na etapa que você precisa.</p>
+        <div class="actions">
+          <a class="btn primary" href="#contato">Pedir orçamento</a>
+          <a class="btn" href="#trabalhos">Ver trabalhos</a>
         </div>
-        <div class="caption">
-          <span class="caption-title">Nervo Errante</span>
-          <!-- [CONFIRMAR] função da Manga Mecânica -->
-          <span class="caption-role">Curta-metragem</span>
-        </div>
-      </a>
-    </article>
-
-    <article class="card c-7">
-      <!-- [PENDENTE] link do videoclipe no Vimeo/YouTube -->
-      <div class="frame">
-        <img class="cover" src="assets/covers/monalisa.jpg" alt="Monalisa — frame do videoclipe" loading="lazy" />
       </div>
-      <div class="caption">
-        <span class="caption-title">Monalisa</span>
-        <span class="caption-role">Videoclipe</span>
-      </div>
-    </article>
-
-    <article class="card c-5">
-      <!-- [PENDENTE] link das animações -->
-      <div class="frame">
-        <img class="cover" src="assets/covers/big-food.jpg" alt="Big Food — colagem animada" loading="lazy" />
-      </div>
-      <div class="caption">
-        <span class="caption-title">Big Food</span>
-        <span class="caption-role">Animação para documentário</span>
-      </div>
-    </article>
-
-  </div>
-
-  <!-- MAIS TRABALHOS: entram aqui até ganharem capa e loop -->
-  <section id="mais" aria-labelledby="mais-heading">
-    <h2 id="mais-heading" class="section-label">Mais trabalhos</h2>
-    <ul class="mais-lista">
-      <li>
-        <a href="https://vimeo.com/mangamecanicafilmes/sangueesuortrailer" target="_blank" rel="noopener">
-          <span class="m-title">Sangue e Suor</span>
-          <span class="m-role">Curta documental</span>
-          <span class="m-go">Trailer ↗</span>
-        </a>
-      </li>
-      <li>
-        <a href="https://youtube.com/playlist?list=PLk73B9e63GO7CCeC8NIuomNi05BAygyrC" target="_blank" rel="noopener">
-          <span class="m-title">Santo André na Lupa</span>
-          <span class="m-role">Série documental</span>
-          <span class="m-go">Série ↗</span>
-        </a>
-      </li>
-    </ul>
+    </div>
   </section>
 
-  <!-- SEÇÃO COR: comparador antes / depois -->
-  <section id="cor" aria-labelledby="cor-heading">
-    <h2 id="cor-heading" class="section-label">Cor</h2>
+  <section class="awards" aria-label="Prêmios">
+    <div class="wrap">
+      <div class="award"><b>Melhor curta-metragem</b><span>Mostra Meia-Noite, MOSCA 2021</span></div>
+      <div class="award"><b>Melhores efeitos sonoros</b><span>BIS, Bienal Internacional do Cinema Sonoro 2021</span></div>
+      <div class="award sel"><b>7 seleções oficiais</b><span>Curta Kinoforum, Festival Cine MIS, Brain Film Fest, Lift-Off London e Berlin, Sinistro, The Paus Premieres</span></div>
+    </div>
+  </section>
 
-    <div class="compare">
-      <div class="compare-frame" data-compare>
-        <span class="compare-tag before" aria-hidden="true">Sem tratamento</span>
-        <span class="compare-tag after" aria-hidden="true">Com tratamento</span>
+  <section class="band" id="trabalhos" aria-labelledby="trab-title">
+    <div class="wrap">
+      <p class="label" id="trab-title">Trabalhos selecionados</p>
+      <div class="grid">
 
-        <!-- antes: frame flat, sem cor -->
-        <img class="compare-img compare-before" data-role="before"
-          src="assets/cor/monalisa-antes.jpg"
-          alt="Frame do clipe Monalisa sem tratamento de cor" />
+        <a class="work big reveal" href="https://vimeo.com/1181257436/0696cd3a59" target="_blank" rel="noopener">
+          <div class="frame">
+            <img src="assets/covers/nervo-veias.jpg" alt="Nervo Errante, imagem de microscopia em vermelho" loading="lazy" />
+            <span class="watch">Assistir trailer ↗</span>
+          </div>
+          <div class="meta"><h3>Nervo Errante</h3><p>Curta-metragem · Roteiro e direção · 2021</p></div>
+        </a>
 
-        <!-- depois: o mesmo frame com a cor final -->
-        <img class="compare-img compare-after" data-role="after"
-          src="assets/cor/monalisa-depois.jpg"
-          alt="Mesmo frame do clipe Monalisa com tratamento de cor" />
+        <!-- [PENDENTE] link do clipe no Vimeo/YouTube: troque <div> por <a href="..."> -->
+        <div class="work reveal">
+          <div class="frame"><img src="assets/covers/monalisa.jpg" alt="Monalisa, frame do videoclipe gravado num terraço à noite" loading="lazy" /></div>
+          <div class="meta"><h3>Monalisa</h3><p>Videoclipe · 2025</p></div>
+        </div>
 
-        <div class="compare-divider" data-divider aria-hidden="true"></div>
-        <div class="compare-handle" data-handle aria-hidden="true">⇄</div>
+        <!-- [PENDENTE] link das animações -->
+        <div class="work reveal">
+          <div class="frame"><img src="assets/covers/big-food.jpg" alt="Big Food, colagem animada de manifestação por alimentação saudável" loading="lazy" /></div>
+          <div class="meta"><h3>Big Food</h3><p>Animações para documentário · 2020</p></div>
+        </div>
 
-        <input
-          type="range"
-          class="compare-range"
-          min="0" max="100" value="50" step="1"
-          aria-label="Comparar frame antes e depois do tratamento de cor"
-          data-compare-range
-        />
       </div>
-      <p class="compare-hint">Monalisa, videoclipe. Arraste ou use as setas do teclado para comparar.</p>
+
+      <div class="more">
+        <a href="https://vimeo.com/mangamecanicafilmes/sangueesuortrailer" target="_blank" rel="noopener">
+          <span class="t">Sangue e Suor</span><span class="f">Curta documental · 2024</span><span class="g">Trailer ↗</span>
+        </a>
+        <a href="https://youtube.com/playlist?list=PLk73B9e63GO7CCeC8NIuomNi05BAygyrC" target="_blank" rel="noopener">
+          <span class="t">Santo André na Lupa</span><span class="f">Série documental</span><span class="g">Episódios ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cor" id="cor" aria-labelledby="cor-title">
+    <div class="wrap">
+      <div class="cor-head">
+        <div><p class="label">Correção de cor</p><h2 id="cor-title">A mesma imagem, antes e depois da cor.</h2></div>
+        <p>Fazemos a cor dos nossos filmes e de outras produtoras. Arraste a linha para comparar o material que sai da câmera com o resultado final.</p>
+      </div>
+      <div class="compare" data-compare>
+        <img src="assets/cor/monalisa-antes.jpg" alt="Frame do clipe Monalisa sem tratamento de cor" />
+        <img class="after" src="assets/cor/monalisa-depois.jpg" alt="O mesmo frame com a cor final" />
+        <span class="tag b" aria-hidden="true">Sem tratamento</span>
+        <span class="tag a" aria-hidden="true">Com tratamento</span>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="handle" aria-hidden="true">⇄</div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da correção de cor" />
+      </div>
+      <p class="note">Monalisa, videoclipe.</p>
+    </div>
+  </section>
+
+  <section class="band" id="servicos" aria-labelledby="serv-title">
+    <div class="wrap">
+      <p class="label">Serviços</p>
+      <h2 class="sec-title" id="serv-title">Da ideia à entrega, ou só a etapa que falta.</h2>
+      <div class="services">
+        <div class="service reveal"><h3>Documentário e institucional</h3><p>Pesquisa, roteiro, captação e montagem para marcas, instituições e projetos culturais.</p></div>
+        <div class="service reveal"><h3>Videoclipe</h3><p>Direção, captação e montagem para artistas e selos, com cor feita aqui.</p></div>
+        <div class="service reveal"><h3>Cor e finalização</h3><p>Correção de cor, finalização e entrega nos formatos de festival, TV e redes.</p></div>
+        <div class="service reveal"><h3>Documentação de obra</h3><p>Registro recorrente de obras e entregas, com material pronto para comunicação e marketing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sobre" aria-labelledby="sobre-title" style="padding-top:0">
+    <div class="wrap about">
+      <img src="assets/covers/nervo-mesa.jpg" alt="Cena do Nervo Errante: duas pessoas trabalhando em mesas cheias de desenhos" />
+      <div>
+        <p class="label">Quem somos</p>
+        <h2 class="sec-title" id="sobre-title">Uma produtora pequena de propósito.</h2>
+        <!-- [CONFIRMAR] texto de apresentação -->
+        <p>A Manga Mecânica é <strong>Bruno Badain</strong> e <strong>Raquel Rúbia</strong>, de Santo André. Quem conversa com você no orçamento é quem está na filmagem, na ilha de edição e na sala de cor.</p>
+        <p>Também damos workshops de correção de cor para quem quer aprender o ofício.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contato" aria-labelledby="contato-title">
+    <div class="wrap">
+      <h2 id="contato-title">Tem um projeto? Conta pra gente.</h2>
+      <p>Mande a ideia, o prazo e onde o vídeo vai ser exibido. A gente volta com as primeiras ideias e uma estimativa de valor.</p>
+      <div class="actions">
+        <!-- [SUBSTITUIR] número real de WhatsApp -->
+        <a class="btn primary" href="https://wa.me/5511900000000" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <!-- [SUBSTITUIR] e-mail real -->
+        <a class="btn" href="mailto:contato@mangamecanica.com.br">contato@mangamecanica.com.br</a>
+        <!-- [SUBSTITUIR] @ real -->
+        <a class="btn" href="https://instagram.com/mangamecanica" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p class="addr">Santo André, ABC paulista. Atendemos toda a Grande São Paulo.</p>
     </div>
   </section>
 
 </main>
 
-<footer id="contato">
-  <ul class="footer-services">
-    <li>Cor</li>
-    <li>Montagem</li>
-    <li>Finalização</li>
-    <li>Direção</li>
-    <li>Documentário</li>
-    <li>Clipe</li>
-    <li>Documentação de obra</li>
-    <li>Workshop</li>
-  </ul>
-
-  <div class="footer-contact">
-    <!-- [SUBSTITUIR] telefone/whatsapp real -->
-    <a href="https://wa.me/5511900000000" target="_blank" rel="noopener">WhatsApp</a>
-    <!-- [SUBSTITUIR] e-mail real -->
-    <a href="mailto:contato@mangamecanica.com.br">contato@mangamecanica.com.br</a>
-    <!-- [SUBSTITUIR] @ do Instagram real -->
-    <a href="https://instagram.com/mangamecanica" target="_blank" rel="noopener">@mangamecanica</a>
-  </div>
-
-  <span class="footer-copy">Manga Mecânica © 2026 — ABC / Grande São Paulo</span>
+<footer>
+  <img src="assets/logo-manga-mecanica.png" alt="" width="448" height="271" />
+  <span>Manga Mecânica Filmes © 2026</span>
 </footer>
 
 <script>
-  (function () {
-    /* ── VÍDEOS DA GRADE: hover no desktop, viewport no mobile ── */
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+{
+  /* header sólido depois da primeira tela */
+  const header = document.getElementById('topo');
+  const onScroll = () => header.classList.toggle('solid', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-    if (!reduceMotion) {
-      var videos = Array.prototype.slice.call(document.querySelectorAll('video.reel'));
-      var supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  /* entrada suave dos blocos */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    reveals.forEach((el) => revealObs.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('in'));
+  }
 
-      var play = function (v) {
-        v.muted = true;
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-      };
-      var stop = function (v) {
-        v.pause();
-        v.currentTime = 0;
-      };
-
-      if (supportsHover) {
-        videos.forEach(function (v) {
-          var card = v.closest('.card');
-          card.addEventListener('mouseenter', function () { play(v); });
-          card.addEventListener('mouseleave', function () { stop(v); });
-        });
-      } else {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) play(entry.target);
-            else stop(entry.target);
-          });
-        }, { threshold: 0.5 });
-        videos.forEach(function (v) { io.observe(v); });
-      }
+  /* loops da grade (quando houver <video class="reel">): hover no desktop, tela no celular */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reels = Array.from(document.querySelectorAll('video.reel'));
+  if (!reduce && reels.length) {
+    const play = (v) => { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const stop = (v) => { v.pause(); v.currentTime = 0; };
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      reels.forEach((v) => {
+        const card = v.closest('.work');
+        card.addEventListener('mouseenter', () => play(v));
+        card.addEventListener('mouseleave', () => stop(v));
+      });
+    } else {
+      const reelObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? play(e.target) : stop(e.target)));
+      }, { threshold: 0.5 });
+      reels.forEach((v) => reelObs.observe(v));
     }
-    /* prefers-reduced-motion: reduce → nenhum listener é anexado, só a capa (poster) aparece */
+  }
 
-    /* ── COMPARADOR ANTES/DEPOIS ── */
-    var wrap = document.querySelector('[data-compare]');
-    if (wrap) {
-      var range = wrap.querySelector('[data-compare-range]');
-      var after = wrap.querySelector('.compare-after');
-      var divider = wrap.querySelector('[data-divider]');
-      var handle = wrap.querySelector('[data-handle]');
-
-      var update = function (val) {
-        after.style.clipPath = 'inset(0 0 0 ' + val + '%)';
-        divider.style.left = val + '%';
-        handle.style.left = val + '%';
-      };
-
-      range.addEventListener('input', function () { update(range.value); });
-      update(range.value);
-    }
-  })();
+  /* comparador antes/depois */
+  const cmp = document.querySelector('[data-compare]');
+  if (cmp) {
+    const range = cmp.querySelector('input');
+    const after = cmp.querySelector('.after');
+    const divider = cmp.querySelector('.divider');
+    const handle = cmp.querySelector('.handle');
+    const update = (v) => {
+      after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+      divider.style.left = v + '%';
+      handle.style.left = v + '%';
+    };
+    range.addEventListener('input', () => update(range.value));
+    update(range.value);
+  }
+}
 </script>
-
 </body>
 </html>
