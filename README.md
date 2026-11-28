@@ -1,33 +1,43 @@
-# Manga Mecânica — site
+# Manga Mecânica Filmes — site
 
-Site estático de página única para a Manga Mecânica, pronto para publicar no Cloudflare Pages.
+Portfólio da Manga Mecânica. Site estático de uma página, publicado pelo Cloudflare Pages a partir deste repositório (branch `main`). Sem build, sem npm.
 
 ## Estrutura
 
-- `index.html` — a página inteira (HTML, CSS e JS embutidos). Sem framework, sem build, sem npm.
+```
+index.html                 a página inteira (HTML, CSS e JS)
+assets/
+  logo-manga-mecanica.png  logo (topo, rodapé, favicon)
+  videos/                  loops sem som: abertura e capa de cada trabalho
+                           (NOME-loop.mp4 = 1080p, NOME-loop-720.mp4 = celular)
+  frames/                  frames de cada trabalho (NOME.jpg = grande, NOME-s.jpg = miniatura)
+  cor/                     imagens do comparador de cor (Log / Rec.709 / cor final)
+```
 
-## Onde entram os vídeos e as capas
+## Como adicionar ou mudar um trabalho
 
-Os vídeos e capas da grade e do comparador de cor ainda são placeholders (URLs externas). Cada um está marcado no código com o comentário `[SUBSTITUIR]`, em cima do `<video poster="...">` e do `<source src="...">` correspondentes.
+A lista de trabalhos fica no `index.html`, na constante `WORKS`. Cada trabalho segue o mesmo padrão:
+1 vídeo em loop na capa + 4 frames embaixo.
 
-Para usar os arquivos reais, o mais simples é colocá-los dentro do próprio repositório:
+```js
+{ t: 'Nome', type: 'Filme', roles: ['Cor', 'Motion'],
+  cover: 'nome-1', loop: 'nome-loop', frames: ['nome-2', 'nome-3', 'nome-4', 'nome-5'],
+  link: 'https://vimeo.com/...' }   // link é opcional
+```
 
-1. Crie as pastas `assets/covers/` e `assets/videos/` na raiz do projeto.
-2. Suba as capas (`.jpg`/`.webp`, leves) em `assets/covers/` e os clipes (`.mp4`, mudos, curtos — 5 a 10s) em `assets/videos/`.
-3. Em `index.html`, troque cada `[SUBSTITUIR]` pelo caminho local correspondente, por exemplo:
+- `roles` alimenta os filtros (Direção, Direção de arte, Montagem, Cor, Motion, Coordenação de pós).
+- A ordem da lista é a ordem no site.
 
-   ```html
-   <video poster="assets/covers/santo-andre-lupa.jpg" ...>
-     <source src="assets/videos/santo-andre-lupa.mp4" type="video/mp4" />
-   </video>
-   ```
+## Limites
 
-O Cloudflare Pages publica qualquer arquivo do repositório automaticamente — não precisa de configuração extra para servir os vídeos e imagens.
+- Cada arquivo precisa ter menos de 25 MB (limite do Cloudflare Pages). Os loops ficam entre 2 e 8 MB.
+- Vídeos completos com som ficam no Vimeo; o site só aponta o link.
 
-Também precisam ser trocados (mesmo comentário `[SUBSTITUIR]`): os títulos dos trabalhos, o telefone/WhatsApp, o e-mail e o @ do Instagram no rodapé.
+## Publicação
 
-## Publicar no Cloudflare Pages
+Cloudflare Pages → projeto ligado a este repositório
+- Production branch: `main`
+- Build command: (vazio)
+- Build output directory: `/`
 
-1. Suba este repositório para o GitHub.
-2. No painel do Cloudflare Pages, conecte o repositório.
-3. Build command: nenhum. Output directory: `/` (raiz).
+Todo push na `main` publica sozinho em 1–2 minutos.
