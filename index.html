@@ -33,6 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 header{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);transition:background .3s}
 header.solid{background:rgba(10,10,10,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .brand img{height:54px;width:auto}
+.brand{opacity:0;transition:opacity .3s}header.solid .brand{opacity:1}
 nav{display:flex;gap:28px;font-size:15px}
 nav a{color:var(--ink-2);transition:color .2s}
 nav a:hover{color:var(--ink)}
@@ -41,15 +42,13 @@ nav a:hover{color:var(--ink)}
 .hero{position:relative;height:100svh;overflow:hidden;background:#000}
 .hero img,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
 .hero .on{opacity:1}
-@media (max-width:700px){.hero img{object-position:68% 50%}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%,transparent 75%,rgba(0,0,0,.55));pointer-events:none}
-.hero-cap{position:absolute;left:var(--pad);bottom:28px;z-index:2;font-size:14px}
 
 /* filmes */
 .film{padding:var(--gap) var(--gap) 0}
 .film:last-child{padding-bottom:var(--gap)}
 .cover{position:relative;display:block;aspect-ratio:21/9;overflow:hidden;background:#111}
-.cover img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.cover img,.cover video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 a.cover:hover img{transform:scale(1.02)}
 .cover .t{position:absolute;left:20px;bottom:16px;right:20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .cover .t h2{font-weight:400;font-size:clamp(18px,2vw,24px)}
@@ -113,18 +112,19 @@ a.cover:hover img{transform:scale(1.02)}
 <main id="inicio">
   <h1 class="vh">Manga Mecânica Filmes</h1>
 
-  <!-- ABERTURA: frames se alternando. Quando houver um reel/loop, troque as <img> por
-       <video class="on" autoplay muted loop playsinline poster="assets/frames/nervo-1.jpg" src="assets/videos/abertura.mp4"></video> -->
+  <!-- ABERTURA: compilado com o logo animado no centro.
+       Versão provisória feita com frames; trocar assets/videos/abertura.mp4 pelo compilado com trechos de vídeo. -->
   <section class="hero" aria-label="Abertura">
-    <img class="on" src="assets/frames/nervo-1.jpg" alt="" data-cap="Nervo Errante" />
-    <img src="assets/frames/monalisa-1.jpg" alt="" data-cap="Monalisa" />
-    <img src="assets/frames/bigfood-2.jpg" alt="" data-cap="Big Food" />
-    <img src="assets/frames/monalisa-5.jpg" alt="" data-cap="Monalisa" />
-    <img src="assets/frames/nervo-2.jpg" alt="" data-cap="Nervo Errante" />
-    <p class="hero-cap" id="heroCap">Nervo Errante</p>
+    <video class="on" autoplay muted loop playsinline preload="auto" poster="assets/videos/abertura-poster.jpg" aria-label="Compilado dos trabalhos da Manga Mecânica Filmes">
+      <source src="assets/videos/abertura-720.mp4" type="video/mp4" media="(max-width: 900px)" />
+      <source src="assets/videos/abertura.mp4" type="video/mp4" />
+    </video>
   </section>
 
   <div id="filmes">
+    <!-- CAPAS COM TRAILER EM LOOP: troque o <img> da capa por
+         <video autoplay muted loop playsinline preload="none" poster="assets/frames/NOME.jpg"><source src="assets/videos/NOME-loop.mp4" type="video/mp4" /></video>
+         (trecho de ~30 s do trailer, sem som, 1080p, até ~8 MB) -->
 
     <section class="film" aria-label="Nervo Errante">
       <a class="cover" href="https://vimeo.com/1181257436/0696cd3a59" target="_blank" rel="noopener">
@@ -207,17 +207,15 @@ a.cover:hover img{transform:scale(1.02)}
   const onScroll = () => header.classList.toggle('solid', scrollY > 40);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* abertura: troca de frame a cada 5 s */
-  const slides = [...document.querySelectorAll('.hero img')];
-  const cap = document.getElementById('heroCap');
-  let cur = 0;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && slides.length > 1) {
-    setInterval(() => {
-      slides[cur].classList.remove('on');
-      cur = (cur + 1) % slides.length;
-      slides[cur].classList.add('on');
-      cap.textContent = slides[cur].dataset.cap;
-    }, 5000);
+  /* abertura e capas: vídeos em loop, só tocam quando estão na tela */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vids = [...document.querySelectorAll('video')];
+  if (still) { vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); }); }
+  else if ('IntersectionObserver' in window) {
+    const vidObs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { const p = e.target.play(); if (p && p.catch) p.catch(() => {}); } else e.target.pause();
+    }), { threshold: 0.25 });
+    vids.forEach(v => vidObs.observe(v));
   }
 
   /* visualizador de frames */
