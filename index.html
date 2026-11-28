@@ -61,7 +61,14 @@ nav a:hover{color:var(--ink)}
 .work .tags{font-size:13px;color:#cfcac2;text-align:right}
 .work.noimg{display:grid;place-items:center}
 .work.noimg .big-t{font-size:clamp(28px,4vw,56px);font-weight:500;color:#2c2a27;letter-spacing:-.01em;text-transform:uppercase}
-.work[hidden]{display:none}
+.work[hidden],.film[hidden]{display:none}
+.films{display:flex;flex-direction:column;gap:calc(var(--gap) * 6)}
+.film .work{aspect-ratio:21/9}
+.strip{display:flex;gap:var(--gap);margin-top:var(--gap)}
+.strip button{flex:1 1 0;aspect-ratio:16/9;overflow:hidden;background:#141414}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s,transform .6s}
+.strip button:hover img{opacity:.8;transform:scale(1.03)}
+.grid{margin-top:calc(var(--gap) * 6)}
 
 /* cor */
 .cor{padding:clamp(56px,8vw,112px) var(--pad)}
@@ -104,6 +111,9 @@ nav a:hover{color:var(--ink)}
   .brand img{height:42px}
   nav{gap:18px}
   .grid{grid-template-columns:minmax(0,1fr)}
+  .film .work{aspect-ratio:16/10}
+  .strip{flex-wrap:wrap}
+  .strip button{flex:1 1 calc(50% - var(--gap))}
   .work.big{aspect-ratio:16/9}
   .work .t{flex-direction:column;gap:2px;left:12px;bottom:10px}
   .work .tags{text-align:left}
@@ -136,6 +146,7 @@ nav a:hover{color:var(--ink)}
   <!-- TRABALHOS: a lista fica no script (const WORKS). Para cada trabalho: título, tipo, funções, capa, loop, frames, link. -->
   <section class="works" id="filmes" aria-label="Trabalhos">
     <div class="filters" id="filters" role="group" aria-label="Filtrar por função"></div>
+    <div class="films" id="films"></div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -205,9 +216,9 @@ nav a:hover{color:var(--ink)}
   const filters = document.getElementById('filters');
   const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
 
-  WORKS.forEach((w, i) => {
-    const b = mk('button', 'work' + (w.big ? ' big' : '') + (w.cover ? '' : ' noimg'));
-    b.dataset.roles = w.roles.join('|');
+  const films = document.getElementById('films');
+  const card = w => {
+    const b = mk('button', 'work' + (w.cover ? '' : ' noimg'));
     b.setAttribute('aria-label', w.t + ', ' + w.type);
     if (w.loop) {
       const v = mk('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
@@ -221,13 +232,31 @@ nav a:hover{color:var(--ink)}
     const t = mk('div', 't');
     t.append(mk('h3', '', w.t), mk('span', 'tags', w.type + '  ·  ' + w.roles.concat(w.extra || []).join(', ')));
     b.append(t);
-    b.addEventListener('click', () => openWork(w, b));
-    grid.append(b);
+    b.addEventListener('click', () => openWork(w, b, 0));
+    return b;
+  };
+  WORKS.forEach(w => {
+    if (w.cover) {
+      const sec = mk('section', 'film'); sec.dataset.roles = w.roles.join('|'); sec.setAttribute('aria-label', w.t);
+      sec.append(card(w));
+      if (w.frames && w.frames.length) {
+        const st = mk('div', 'strip');
+        w.frames.forEach((f, i) => {
+          const fb = mk('button'); fb.setAttribute('aria-label', w.t + ', frame ' + (i + 1));
+          const im = mk('img'); im.src = F + f + '-s.jpg'; im.alt = ''; im.loading = 'lazy'; fb.append(im);
+          fb.addEventListener('click', () => openWork(w, fb, i + 1)); st.append(fb);
+        });
+        sec.append(st);
+      }
+      films.append(sec);
+    } else {
+      const c = card(w); c.dataset.roles = w.roles.join('|'); grid.append(c);
+    }
   });
 
   const setFilter = role => {
     filters.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.r === role)));
-    grid.querySelectorAll('.work').forEach(c => { c.hidden = role !== 'Todos' && !c.dataset.roles.split('|').includes(role); });
+    document.querySelectorAll('#films .film, #grid .work').forEach(c => { c.hidden = role !== 'Todos' && !c.dataset.roles.split('|').includes(role); });
   };
   ['Todos'].concat(ROLES).forEach(r => {
     const b = mk('button', '', r); b.dataset.r = r; b.addEventListener('click', () => setFilter(r)); filters.append(b);
@@ -250,10 +279,10 @@ nav a:hover{color:var(--ink)}
   const vImg = document.getElementById('vImg'), vC = document.getElementById('vC'), vL = document.getElementById('vL');
   let list = [], idx = 0, cur = null, opener = null;
   const show = () => { vImg.src = list[idx]; vC.textContent = cur.t + '  ·  ' + (idx + 1) + ' / ' + list.length; };
-  function openWork(w, btn) {
+  function openWork(w, btn, start) {
     const fr = [w.cover].concat(w.frames || []).filter(Boolean);
     if (!fr.length) { if (w.link) window.open(w.link, '_blank', 'noopener'); return; }
-    list = fr.map(f => F + f + '.jpg'); idx = 0; cur = w; opener = btn;
+    list = fr.map(f => F + f + '.jpg'); idx = start || 0; cur = w; opener = btn;
     vL.hidden = !w.link; if (w.link) vL.href = w.link;
     show(); viewer.classList.add('open'); document.getElementById('vX').focus();
   }
