@@ -199,6 +199,8 @@ nav a:hover{color:var(--ink)}
   const WORKS = [
     { t: 'Nervo Errante', type: 'Curta', roles: ['Direção'], big: true,
       cover: 'nervo-3', frames: ['nervo-1', 'nervo-2', 'nervo-5', 'nervo-louros'], link: 'https://vimeo.com/1181257436/0696cd3a59' },
+    { t: 'Futebois', type: 'Filme · direção Bruno Badain', roles: ['Direção', 'Direção de arte'],
+      cover: 'futebois-1', loop: 'futebois-loop', frames: ['futebois-2', 'futebois-3', 'futebois-4', 'futebois-5'] },
     { t: 'Monalisa', type: 'Videoclipe', roles: ['Cor'], big: true, pos: '50% 72%',
       cover: 'monalisa-1', frames: ['monalisa-2', 'monalisa-3', 'monalisa-5', 'monalisa-4', 'monalisa-6'] },
     { t: 'Palavra Expressa', type: 'Série', roles: ['Montagem', 'Cor', 'Motion', 'Coordenação de pós'], big: true,
@@ -210,7 +212,6 @@ nav a:hover{color:var(--ink)}
       cover: 'bike-1', pos: '50% 35%', frames: ['bike-2', 'bike-3', 'bike-4', 'bike-5'] },
     { t: 'Big Food', type: 'Documentário', roles: ['Motion', 'Direção de arte'],
       cover: 'bigfood-1', frames: ['bigfood-2', 'bigfood-3', 'bigfood-4'] },
-    { t: 'Futebois', type: 'Filme', roles: ['Direção', 'Direção de arte'] },
     { t: 'Habitar', type: 'Filme', roles: ['Coordenação de pós', 'Motion'] },
     { t: 'Som em Construção', type: 'Série', roles: ['Motion'] },
   ];
@@ -225,7 +226,8 @@ nav a:hover{color:var(--ink)}
     b.setAttribute('aria-label', w.t + ', ' + w.type);
     if (w.loop) {
       const v = mk('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
-      v.poster = F + w.cover + '.jpg'; v.src = 'assets/videos/' + w.loop; b.append(v);
+      v.poster = F + w.cover + '.jpg'; v.setAttribute('aria-hidden', 'true');
+      v.src = 'assets/videos/' + w.loop + (matchMedia('(max-width: 900px)').matches ? '-720' : '') + '.mp4'; b.append(v);
     } else if (w.cover) {
       const im = mk('img'); im.src = F + w.cover + '.jpg'; im.alt = ''; im.loading = 'lazy';
       if (w.pos) im.style.objectPosition = w.pos; b.append(im);
