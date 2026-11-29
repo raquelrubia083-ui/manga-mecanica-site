@@ -112,11 +112,13 @@ nav a:hover{color:var(--ink)}
 .info-btn:hover,.cover.open .info-btn{background:var(--ink);color:#000}
 .info{position:absolute;left:0;right:0;bottom:0;z-index:4;background:rgba(10,10,10,.97);padding:22px 20px 20px;transform:translateY(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
 .cover.open .info{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.info dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:0}
+.info dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:0;padding-right:40px}
+@media (max-width:600px){.info{padding:14px 14px 12px}.info dl{grid-template-columns:auto 1fr;gap:6px 14px;padding-right:32px}.info dl>div{display:contents}.info dt{margin:0;font-size:10px;padding-top:3px}.info dd{font-size:13px}.info .x{top:4px;right:4px}}
 .info dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
 .info dd{margin:0;font-size:15px}
 .info .x{position:absolute;top:10px;right:12px;width:36px;height:36px;display:grid;place-items:center;font-size:18px;color:var(--ink-2)}
 .info .x:hover{color:var(--ink)}
+.work .t{transition:opacity .2s}.cover.open .work .t{opacity:0}
 .work .play{position:absolute;top:16px;right:16px;z-index:2;font-size:14px;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:999px;color:var(--ink);transition:background .2s}
 .work:hover .play{background:var(--accent);color:#000}
 .viewer{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center}
@@ -229,25 +231,25 @@ nav a:hover{color:var(--ink)}
   // Padrão: cada trabalho = 1 vídeo em loop (capa) + 4 frames.
   // Loops marcados "frames" são provisórios (feitos com os stills); troque pelo trecho real quando chegar.
   const WORKS = [
-    { t: 'Splitter', type: 'Série · NBA', roles: ['Cor', 'Direção de arte', 'Motion'], cover: 'splitter-t1', loop: 'splitter-loop', frames: ['splitter-t1', 'splitter-t2', 'splitter-t3', 'splitter-t4'], trailer: 'splitter-trailer' },
-    { t: 'Monalisa', type: 'Videoclipe', roles: ['Direção', 'Cor'], extra: ['Pré-produção', 'Pós-produção'],
+    { t: 'Splitter', ano: '2026', direcao: 'Maristela Mattos e Felipe Salvi', produtora: 'NBA Brasil', type: 'Série · NBA', roles: ['Cor', 'Direção de arte', 'Motion'], cover: 'splitter-t1', loop: 'splitter-loop', frames: ['splitter-t1', 'splitter-t2', 'splitter-t3', 'splitter-t4'], trailer: 'splitter-trailer' },
+    { t: 'Monalisa', ano: '2024', direcao: 'Bruno Badain', produtora: 'Manga Mecânica Filmes', type: 'Videoclipe', roles: ['Direção', 'Cor'], extra: ['Pré-produção', 'Pós-produção'],
       cover: 'monalisa-1', loop: 'monalisa-loop', frames: ['monalisa-2', 'monalisa-3', 'monalisa-5', 'monalisa-6'] },
-    { t: 'Bike SP', type: 'Série · vinheta de abertura', roles: ['Direção de arte', 'Montagem'],
+    { t: 'Bike SP', ano: '2024', direcao: 'Guilherme Valiengo', produtora: 'Olé Produções', type: 'Série · vinheta de abertura', roles: ['Direção de arte', 'Montagem'],
       cover: 'bike-1', loop: 'bike-loop', frames: ['bike-2', 'bike-3', 'bike-4', 'bike-5'] },
-    { t: 'Palavra Expressa', type: 'Série', roles: ['Montagem', 'Cor', 'Motion', 'Coordenação de pós'],
+    { t: 'Palavra Expressa', ano: '2025', direcao: 'Laura Artigas e Letícia Costa', produtora: 'Olé Produções e Duo2.tv', type: 'Série', roles: ['Montagem', 'Cor', 'Motion', 'Coordenação de pós'],
       cover: 'pe-1', loop: 'pe-loop', frames: ['pe-chapeu', 'pe-salto', 'pe-janela', 'pe-bar'], trailer: 'pe-trailer' },
-    { t: 'Capital do Basquete', type: 'Filme', roles: ['Direção de arte', 'Motion', 'Coordenação de pós'], extra: 'Imagens com IA',
+    { t: 'Capital do Basquete', ano: '2026', direcao: 'Maristela Mattos e Luiz Ferraz', produtora: 'Olé Produções', type: 'Filme', roles: ['Direção de arte', 'Motion', 'Coordenação de pós'], extra: 'Imagens com IA',
       cover: 'cdb-1', loop: 'cdb-loop', frames: ['cdb-6', 'cdb-7', 'cdb-8', 'cdb-9'], trailer: 'cdb-trailer' },
-    { t: 'Futebois', type: 'Filme · direção Bruno Badain', direcao: 'Bruno Badain', roles: ['Direção', 'Direção de arte'],
+    { t: 'Futebois', ano: '2024', direcao: 'Bruno Badain e Luiz Ferraz', produtora: 'Olé Produções', type: 'Filme', roles: ['Direção', 'Direção de arte'],
       cover: 'futebois-1', loop: 'futebois-loop', frames: ['futebois-2', 'futebois-3', 'futebois-4', 'futebois-5'] },
-    { t: 'Sangue e Suor', type: 'Curta documental', produtora: 'Manga Mecânica Filmes', roles: ['Direção'], extra: ['Produção', 'Pós-produção'],
+    { t: 'Sangue e Suor', ano: '2025', direcao: 'Bruno Badain', produtora: 'Manga Mecânica Filmes', type: 'Curta documental', roles: ['Direção'], extra: ['Produção', 'Pós-produção'],
       cover: 'ses-1', loop: 'ses-loop', frames: ['ses-2', 'ses-3', 'ses-4', 'ses-5'], link: 'https://vimeo.com/mangamecanicafilmes/sangueesuortrailer' },
-    { t: 'Nervo Errante', type: 'Curta', roles: ['Direção'],
+    { t: 'Nervo Errante', ano: '2021', direcao: 'Bruno Badain', produtora: 'Manga Mecânica Filmes', type: 'Curta', roles: ['Direção'],
       cover: 'nervo-3', loop: 'nervo-loop', frames: ['nervo-1', 'nervo-2', 'nervo-5', 'nervo-louros'], link: 'https://vimeo.com/1181257436/0696cd3a59' },
-    { t: 'Big Food', type: 'Documentário', roles: ['Motion', 'Direção de arte'],
+    { t: 'Big Food', ano: '2021', direcao: 'Anderson dos Santos e Chica Santos', produtora: 'Coletivo Bodoque de Cinema', type: 'Documentário', roles: ['Motion', 'Direção de arte'],
       cover: 'bigfood-1', loop: 'bigfood-loop', frames: ['bigfood-2', 'bigfood-3', 'bigfood-4', 'bigfood-5'] },
-    { t: 'Habitar', type: 'Filme', roles: ['Coordenação de pós', 'Motion'], cover: 'hab-1', loop: 'habitar-loop', frames: ['hab-2', 'hab-3', 'hab-4', 'hab-5'], trailer: 'habitar-trailer' },
-    { t: 'Som em Construção', type: 'Série', roles: ['Motion'], cover: 'sec-1', loop: 'sec-loop', frames: ['sec-2', 'sec-3', 'sec-4', 'sec-5'], trailer: 'sec-trailer' },
+    { t: 'Habitar', ano: '2026', direcao: 'Luiz Ferraz e Marcos Artigas', produtora: 'Olé Produções', type: 'Filme', roles: ['Coordenação de pós', 'Motion'], cover: 'hab-1', loop: 'habitar-loop', frames: ['hab-2', 'hab-3', 'hab-4', 'hab-5'], trailer: 'habitar-trailer' },
+    { t: 'Som em Construção', ano: '2025', direcao: 'Luiz Ferraz e Maristela Mattos', produtora: 'Olé Produções', type: 'Série', roles: ['Motion'], cover: 'sec-1', loop: 'sec-loop', frames: ['sec-2', 'sec-3', 'sec-4', 'sec-5'], trailer: 'sec-trailer' },
   ];
 
   const grid = document.getElementById('grid');
