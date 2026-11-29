@@ -113,9 +113,10 @@ nav a:hover{color:var(--ink)}
 .info{position:absolute;left:0;right:0;bottom:0;z-index:4;background:rgba(10,10,10,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);padding:22px 20px 20px;transform:translateY(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
 .cover.open .info{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .info dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:0;padding-right:40px}
-@media (max-width:600px){.info{padding:14px 14px 12px}.info dl{grid-template-columns:auto 1fr;gap:6px 14px;padding-right:32px}.info dl>div{display:contents}.info dt{margin:0;font-size:10px;padding-top:3px}.info dd{font-size:13px}.info .x{top:4px;right:4px}}
+@media (max-width:600px){.info{padding:14px 14px 12px}.info dl{grid-template-columns:auto 1fr;gap:6px 14px;padding-right:32px}.info dl>div{display:contents}.info dt{margin:0;font-size:10px;padding-top:3px}.info dd{font-size:13px}.info .sin{font-size:13px;margin:0 30px 10px 0}.info .x{top:4px;right:4px}}
 .info dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#c9c4bc;margin-bottom:4px}
 .info dd{margin:0;font-size:15px}
+.info .sin{margin:0 40px 16px 0;max-width:62ch;font-size:15px;line-height:1.45;color:var(--ink)}
 .info .x{position:absolute;top:10px;right:12px;width:36px;height:36px;display:grid;place-items:center;font-size:18px;color:var(--ink-2)}
 .info .x:hover{color:var(--ink)}
 .work .t{transition:opacity .2s}.cover.open .work .t{opacity:0}
@@ -232,7 +233,7 @@ nav a:hover{color:var(--ink)}
   // Loops marcados "frames" são provisórios (feitos com os stills); troque pelo trecho real quando chegar.
   const WORKS = [
     { t: 'Splitter', ano: '2026', direcao: 'Maristela Mattos e Felipe Salvi', produtora: 'NBA Brasil', type: 'Série · NBA', roles: ['Cor', 'Direção de arte', 'Motion'], cover: 'splitter-t1', loop: 'splitter-loop', frames: ['splitter-t1', 'splitter-t2', 'splitter-t3', 'splitter-t4'], trailer: 'splitter-trailer' },
-    { t: 'Monalisa', ano: '2024', direcao: 'Bruno Badain', produtora: 'Manga Mecânica Filmes', type: 'Videoclipe', roles: ['Direção', 'Cor'], extra: ['Pré-produção', 'Pós-produção'],
+    { t: 'Monalisa', sinopse: 'Videoclipe da banda Monalisa, gravado no alto de um prédio com a cidade como cenário.', ano: '2024', direcao: 'Bruno Badain', produtora: 'Manga Mecânica Filmes', type: 'Videoclipe', roles: ['Direção', 'Cor'], extra: ['Pré-produção', 'Pós-produção'],
       cover: 'monalisa-1', loop: 'monalisa-loop', frames: ['monalisa-2', 'monalisa-3', 'monalisa-5', 'monalisa-6'] },
     { t: 'Bike SP', ano: '2024', direcao: 'Guilherme Valiengo', produtora: 'Olé Produções', type: 'Série · vinheta de abertura', roles: ['Direção de arte', 'Montagem'],
       cover: 'bike-1', loop: 'bike-loop', frames: ['bike-2', 'bike-3', 'bike-4', 'bike-5'] },
@@ -246,7 +247,7 @@ nav a:hover{color:var(--ink)}
       cover: 'ses-1', loop: 'ses-loop', frames: ['ses-2', 'ses-3', 'ses-4', 'ses-5'], link: 'https://vimeo.com/mangamecanicafilmes/sangueesuortrailer' },
     { t: 'Nervo Errante', ano: '2021', direcao: 'Bruno Badain', produtora: 'Manga Mecânica Filmes', type: 'Curta', roles: ['Direção'],
       cover: 'nervo-3', loop: 'nervo-loop', frames: ['nervo-1', 'nervo-2', 'nervo-5', 'nervo-louros'], link: 'https://vimeo.com/1181257436/0696cd3a59' },
-    { t: 'Big Food', ano: '2021', direcao: 'Anderson dos Santos e Chica Santos', produtora: 'Coletivo Bodoque de Cinema', type: 'Documentário', roles: ['Motion', 'Direção de arte'],
+    { t: 'Big Food', sinopse: 'Documentário sobre o poder das indústrias de ultraprocessados. Criamos as animações em colagem que atravessam o filme.', ano: '2021', direcao: 'Anderson dos Santos e Chica Santos', produtora: 'Coletivo Bodoque de Cinema', type: 'Documentário', roles: ['Motion', 'Direção de arte'],
       cover: 'bigfood-1', loop: 'bigfood-loop', frames: ['bigfood-2', 'bigfood-3', 'bigfood-4', 'bigfood-5'] },
     { t: 'Habitar', ano: '2026', direcao: 'Luiz Ferraz e Marcos Artigas', produtora: 'Olé Produções', type: 'Filme', roles: ['Coordenação de pós', 'Motion'], cover: 'hab-1', loop: 'habitar-loop', frames: ['hab-2', 'hab-3', 'hab-4', 'hab-5'], trailer: 'habitar-trailer' },
     { t: 'Som em Construção', ano: '2025', direcao: 'Luiz Ferraz e Maristela Mattos', produtora: 'Olé Produções', type: 'Série', roles: ['Motion'], cover: 'sec-1', loop: 'sec-loop', frames: ['sec-2', 'sec-3', 'sec-4', 'sec-5'], trailer: 'sec-trailer' },
@@ -276,12 +277,13 @@ nav a:hover{color:var(--ink)}
     if (w.link || w.trailer) b.append(mk('span', 'play', '▶ Assistir'));
     b.addEventListener('click', () => (w.link || w.trailer ? playWork(w, b) : openWork(w, b, 0)));
     const rows = [['Ano', w.ano], ['Direção', w.direcao], ['Produtora', w.produtora]].filter(r => r[1]);
-    if (!rows.length) return b;
+    if (!rows.length && !w.sinopse) return b;
     const wrap = mk('div', 'cover'); wrap.append(b);
     const ib = mk('button', 'info-btn', '+ Info'); ib.setAttribute('aria-expanded', 'false');
     const panel = mk('div', 'info'); panel.id = 'info-' + w.t.toLowerCase().replace(/[^a-z0-9]+/g, '-'); ib.setAttribute('aria-controls', panel.id);
     const dl = mk('dl'); rows.forEach(r => { const d = mk('div'); d.append(mk('dt', '', r[0]), mk('dd', '', r[1])); dl.append(d); });
     const x = mk('button', 'x', '✕'); x.setAttribute('aria-label', 'Fechar informações');
+    if (w.sinopse) panel.append(mk('p', 'sin', w.sinopse));
     panel.append(dl, x);
     const set = o => { wrap.classList.toggle('open', o); ib.setAttribute('aria-expanded', String(o)); ib.textContent = o ? '− Info' : '+ Info'; };
     ib.addEventListener('click', () => set(!wrap.classList.contains('open')));
