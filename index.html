@@ -107,6 +107,16 @@ nav a:hover{color:var(--ink)}
 .player .x{position:absolute;top:12px;right:12px;width:48px;height:48px;display:grid;place-items:center;font-size:26px;color:var(--ink-2)}
 .player .x:hover{color:var(--ink)}
 .player .c{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:14px;color:var(--ink-2)}
+.cover{position:relative;overflow:hidden}
+.info-btn{position:absolute;top:16px;left:16px;z-index:3;font-size:14px;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:999px;color:var(--ink);transition:background .2s}
+.info-btn:hover,.cover.open .info-btn{background:var(--ink);color:#000}
+.info{position:absolute;left:0;right:0;bottom:0;z-index:4;background:rgba(10,10,10,.97);padding:22px 20px 20px;transform:translateY(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+.cover.open .info{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.info dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 28px;margin:0}
+.info dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
+.info dd{margin:0;font-size:15px}
+.info .x{position:absolute;top:10px;right:12px;width:36px;height:36px;display:grid;place-items:center;font-size:18px;color:var(--ink-2)}
+.info .x:hover{color:var(--ink)}
 .work .play{position:absolute;top:16px;right:16px;z-index:2;font-size:14px;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:999px;color:var(--ink);transition:background .2s}
 .work:hover .play{background:var(--accent);color:#000}
 .viewer{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center}
@@ -228,9 +238,9 @@ nav a:hover{color:var(--ink)}
       cover: 'pe-1', loop: 'pe-loop', frames: ['pe-chapeu', 'pe-salto', 'pe-janela', 'pe-bar'], trailer: 'pe-trailer' },
     { t: 'Capital do Basquete', type: 'Filme', roles: ['Direção de arte', 'Motion', 'Coordenação de pós'], extra: 'Imagens com IA',
       cover: 'cdb-1', loop: 'cdb-loop', frames: ['cdb-6', 'cdb-7', 'cdb-8', 'cdb-9'], trailer: 'cdb-trailer' },
-    { t: 'Futebois', type: 'Filme · direção Bruno Badain', roles: ['Direção', 'Direção de arte'],
+    { t: 'Futebois', type: 'Filme · direção Bruno Badain', direcao: 'Bruno Badain', roles: ['Direção', 'Direção de arte'],
       cover: 'futebois-1', loop: 'futebois-loop', frames: ['futebois-2', 'futebois-3', 'futebois-4', 'futebois-5'] },
-    { t: 'Sangue e Suor', type: 'Curta documental', roles: ['Direção'], extra: ['Produção', 'Pós-produção'],
+    { t: 'Sangue e Suor', type: 'Curta documental', produtora: 'Manga Mecânica Filmes', roles: ['Direção'], extra: ['Produção', 'Pós-produção'],
       cover: 'ses-1', loop: 'ses-loop', frames: ['ses-2', 'ses-3', 'ses-4', 'ses-5'], link: 'https://vimeo.com/mangamecanicafilmes/sangueesuortrailer' },
     { t: 'Nervo Errante', type: 'Curta', roles: ['Direção'],
       cover: 'nervo-3', loop: 'nervo-loop', frames: ['nervo-1', 'nervo-2', 'nervo-5', 'nervo-louros'], link: 'https://vimeo.com/1181257436/0696cd3a59' },
@@ -263,7 +273,20 @@ nav a:hover{color:var(--ink)}
     b.append(t);
     if (w.link || w.trailer) b.append(mk('span', 'play', '▶ Assistir'));
     b.addEventListener('click', () => (w.link || w.trailer ? playWork(w, b) : openWork(w, b, 0)));
-    return b;
+    const rows = [['Ano', w.ano], ['Direção', w.direcao], ['Produtora', w.produtora]].filter(r => r[1]);
+    if (!rows.length) return b;
+    const wrap = mk('div', 'cover'); wrap.append(b);
+    const ib = mk('button', 'info-btn', '+ Info'); ib.setAttribute('aria-expanded', 'false');
+    const panel = mk('div', 'info'); panel.id = 'info-' + w.t.toLowerCase().replace(/[^a-z0-9]+/g, '-'); ib.setAttribute('aria-controls', panel.id);
+    const dl = mk('dl'); rows.forEach(r => { const d = mk('div'); d.append(mk('dt', '', r[0]), mk('dd', '', r[1])); dl.append(d); });
+    const x = mk('button', 'x', '✕'); x.setAttribute('aria-label', 'Fechar informações');
+    panel.append(dl, x);
+    const set = o => { wrap.classList.toggle('open', o); ib.setAttribute('aria-expanded', String(o)); ib.textContent = o ? '− Info' : '+ Info'; };
+    ib.addEventListener('click', () => set(!wrap.classList.contains('open')));
+    x.addEventListener('click', () => { set(false); ib.focus(); });
+    panel.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); ib.focus(); } });
+    wrap.append(ib, panel);
+    return wrap;
   };
   WORKS.forEach(w => {
     if (true) {
