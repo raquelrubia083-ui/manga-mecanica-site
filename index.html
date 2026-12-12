@@ -167,9 +167,9 @@ nav a:hover{color:var(--ink)}
        Compilado com trechos dos trabalhos; abertura-vert.mp4 é a versão em pé para celular (logo menor, com margem). -->
   <section class="hero" aria-label="Abertura">
     <video class="on" autoplay muted loop playsinline preload="auto" poster="assets/videos/abertura-poster.jpg" aria-label="Compilado dos trabalhos da Manga Mecânica Filmes">
-      <source src="assets/videos/abertura-vert.mp4" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)" />
-      <source src="assets/videos/abertura-720.mp4" type="video/mp4" media="(max-width: 900px)" />
-      <source src="assets/videos/abertura.mp4" type="video/mp4" />
+      <source src="assets/videos/abertura-vert.mp4?v=2" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)" />
+      <source src="assets/videos/abertura-720.mp4?v=2" type="video/mp4" media="(max-width: 900px)" />
+      <source src="assets/videos/abertura.mp4?v=2" type="video/mp4" />
     </video>
   </section>
 
@@ -273,7 +273,7 @@ nav a:hover{color:var(--ink)}
     if (w.loop) {
       const v = mk('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
       v.poster = F + w.cover + '.jpg'; v.setAttribute('aria-hidden', 'true');
-      v.src = 'assets/videos/' + w.loop + (matchMedia('(max-width: 900px)').matches ? '-720' : '') + '.mp4'; b.append(v);
+      v.src = 'assets/videos/' + w.loop + (matchMedia('(max-width: 900px)').matches ? '-720' : '') + '.mp4?v=2'; b.append(v);
     } else if (w.cover) {
       const im = mk('img'); im.src = F + w.cover + '.jpg'; im.alt = ''; im.loading = 'lazy';
       if (w.pos) im.style.objectPosition = w.pos; b.append(im);
