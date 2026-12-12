@@ -273,7 +273,7 @@ nav a:hover{color:var(--ink)}
     if (w.loop) {
       const v = mk('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
       v.poster = F + w.cover + '.jpg'; v.setAttribute('aria-hidden', 'true');
-      v.src = 'assets/videos/' + w.loop + (matchMedia('(max-width: 900px)').matches ? '-720' : '') + '.mp4?v=2'; b.append(v);
+      v.src = 'assets/videos/' + w.loop + (matchMedia('(max-width: 900px)').matches ? '-720' : '') + '.mp4?v=3'; b.append(v);
     } else if (w.cover) {
       const im = mk('img'); im.src = F + w.cover + '.jpg'; im.alt = ''; im.loading = 'lazy';
       if (w.pos) im.style.objectPosition = w.pos; b.append(im);
