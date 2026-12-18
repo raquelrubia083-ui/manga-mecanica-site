@@ -389,7 +389,7 @@ nav a:hover{color:var(--ink)}
     if (e.key === 'ArrowRight') step(1);
   });
 
-  /* comparador de cor: antes (Log) e depois (cor final), com a divisória indo e voltando sozinha */
+  /* comparador de cor: antes (Log) e depois (cor final) */
   const COR = [
     { n: 'Palavra Expressa · ônibus', k: 'onibus' },
     { n: 'Palavra Expressa · entrevista', k: 'professor' },
@@ -400,7 +400,6 @@ nav a:hover{color:var(--ink)}
   ];
   const corGrid = document.getElementById('corGrid');
   if (corGrid) {
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const arrows = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>';
     const items = COR.map((c, i) => {
       const fig = document.createElement('figure'); fig.className = 'cor-item';
@@ -411,32 +410,33 @@ nav a:hover{color:var(--ink)}
         '<figcaption>' + c.n + '</figcaption>';
       corGrid.append(fig);
       const el = fig.querySelector('.compare'), after = el.querySelector('.after'), line = el.querySelector('.line'), knob = el.querySelector('.knob');
-      const it = { el, v: 50, auto: !still, seen: false, t0: i * 900, hold: 0 };
+      const it = { el, v: 50 };
       it.set = v => { it.v = Math.max(0, Math.min(100, v)); after.style.clipPath = 'inset(0 0 0 ' + it.v + '%)'; line.style.left = knob.style.left = it.v + '%'; el.setAttribute('aria-valuenow', Math.round(it.v)); };
       const fromX = x => { const r = el.getBoundingClientRect(); it.set((x - r.left) / r.width * 100); };
       let drag = false;
-      el.addEventListener('pointerdown', e => { drag = true; it.auto = false; el.setPointerCapture(e.pointerId); fromX(e.clientX); });
+      el.addEventListener('pointerdown', e => { drag = true; el.setPointerCapture(e.pointerId); fromX(e.clientX); });
       el.addEventListener('pointermove', e => { if (drag) fromX(e.clientX); });
-      const up = () => { if (!drag) return; drag = false; if (!still) it.hold = performance.now() + 4000; };
+      const up = () => { drag = false; };
       el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
       el.addEventListener('keydown', e => {
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); it.auto = false; it.hold = still ? 0 : performance.now() + 4000; it.set(it.v + (e.key === 'ArrowLeft' ? -5 : 5)); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); it.set(it.v + (e.key === 'ArrowLeft' ? -5 : 5)); }
       });
       return it;
     });
-    if (!still) {
-      const io = new IntersectionObserver(es => es.forEach(e => { const it = items.find(x => x.el === e.target); if (it) it.seen = e.isIntersecting; }), { threshold: .25 });
-      items.forEach(it => io.observe(it.el));
-      const tick = now => {
-        items.forEach(it => {
-          if (!it.seen) return;
-          if (!it.auto && it.hold && now > it.hold) { it.auto = true; it.hold = 0; it.t0 = now - Math.asin(Math.max(-1, Math.min(1, (it.v - 50) / 38))) / (2 * Math.PI / 5200); }
-          if (it.auto) it.set(50 + 38 * Math.sin((now - it.t0) * 2 * Math.PI / 5200));
-        });
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
+    /* a divisória acompanha a rolagem: o cartão entra por baixo mostrando o antes e, conforme sobe, revela o depois */
+    let raf = 0;
+    const onScroll = () => {
+      raf = 0; const vh = innerHeight;
+      items.forEach(it => {
+        const r = it.el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const p = (vh - r.top) / (vh + r.height);
+        const q = Math.max(0, Math.min(1, (p - .2) / .6));
+        it.set(92 - 84 * q);
+      });
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+    addEventListener('resize', onScroll); onScroll();
   }
 }
 </script>
